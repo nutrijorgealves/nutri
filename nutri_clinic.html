@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NutriClinic Pro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;font-size:14px;background:#f0f4f8;color:#222;min-height:100vh}
+#app{display:flex;flex-direction:column;min-height:100vh}
+header{background:#1B3A6B;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+header h1{font-size:16px;font-weight:700;cursor:pointer}
+header p{font-size:11px;color:#9ab8d8}
+.hdr-right{display:flex;gap:8px;align-items:center}
+.breadcrumb{font-size:12px;color:#9ab8d8}
+main{flex:1;padding:20px;max-width:1200px;width:100%;margin:0 auto}
+.card{background:#fff;border-radius:8px;border:1px solid #dde3ea;padding:18px;margin-bottom:14px}
+.card h3{font-size:13px;font-weight:700;color:#1B3A6B;margin-bottom:12px;text-transform:uppercase;letter-spacing:.4px}
+.btn{padding:8px 18px;border-radius:5px;cursor:pointer;font-size:13px;font-weight:700;border:none;transition:.15s}
+.btn-pri{background:#1B3A6B;color:#fff}.btn-pri:hover{background:#254e96}
+.btn-sec{background:#e8eef5;color:#1B3A6B}.btn-sec:hover{background:#d5e3f0}
+.btn-grn{background:#1A5C38;color:#fff}.btn-grn:hover{background:#145a2e}
+.btn-red{background:#A32D2D;color:#fff}.btn-red:hover{background:#7a1f1f}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-icon{background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;font-weight:600;color:#444}
+.field input,.field select,.field textarea{border:1px solid #ccc;border-radius:4px;padding:6px 8px;font-size:13px;font-family:Arial}
+.field textarea{resize:vertical;min-height:60px}
+.chk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:5px;margin-top:6px}
+.chk-grid label{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.sub{font-size:12px;font-weight:700;color:#1A5C38;margin:12px 0 5px;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f0f4f8;padding:8px 10px;text-align:left;font-size:12px;border-bottom:2px solid #dde3ea}
+td{border-bottom:1px solid #eee;padding:7px 10px;vertical-align:middle}
+tr:hover td{background:#f8fafc}
+.pat-card{background:#fff;border:1px solid #dde3ea;border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:10px;cursor:pointer;transition:.15s}
+.pat-card:hover{border-color:#1B3A6B;background:#f5f8ff}
+.pat-avatar{width:44px;height:44px;border-radius:50%;background:#1B3A6B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+.pat-info{flex:1}
+.pat-name{font-weight:700;font-size:14px}
+.pat-meta{font-size:12px;color:#666;margin-top:2px}
+.pat-badge{font-size:11px;background:#e8eef5;color:#1B3A6B;padding:2px 8px;border-radius:10px}
+.consult-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #dde3ea;border-radius:6px;margin-bottom:8px;background:#fff;cursor:pointer}
+.consult-item:hover{border-color:#1B3A6B;background:#f5f8ff}
+.consult-date{font-size:13px;font-weight:700;color:#1B3A6B;min-width:90px}
+.consult-info{flex:1;font-size:13px}
+.tabs{display:flex;border-bottom:2px solid #dde3ea;margin-bottom:16px;overflow-x:auto}
+.tab{padding:9px 16px;cursor:pointer;font-size:13px;color:#666;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab.active{color:#1B3A6B;font-weight:700;border-bottom:3px solid #1B3A6B}
+.tab:hover{color:#1B3A6B}
+.tab-content{display:none}.tab-content.active{display:block}
+.alert{padding:10px 14px;border-radius:4px;margin:6px 0;font-size:13px}
+.alert-warn{background:#FDEBD0;border-left:4px solid #C25B00}.alert-warn strong{color:#C25B00}
+.alert-danger{background:#FDECEA;border-left:4px solid #A32D2D}.alert-danger strong{color:#A32D2D}
+.alert-ok{background:#D9F0E6;border-left:4px solid #1A5C38}.alert-ok strong{color:#1A5C38}
+.alert-info{background:#e8f4fd;border-left:4px solid #1B3A6B}.alert-info strong{color:#1B3A6B}
+.metric-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0}
+.metric{background:#f4f6fa;border-radius:6px;padding:10px;text-align:center}
+.metric .val{font-size:20px;font-weight:700;color:#1B3A6B}
+.metric .lbl{font-size:11px;color:#666;margin-top:2px}
+.metric .sta{font-size:11px;font-weight:700;margin-top:4px;padding:2px 8px;border-radius:10px;display:inline-block}
+.s-ok{background:#D9F0E6;color:#1A5C38}.s-warn{background:#FDEBD0;color:#C25B00}.s-danger{background:#FDECEA;color:#A32D2D}
+.search-bar{display:flex;gap:10px;margin-bottom:16px}
+.search-bar input{flex:1;padding:8px 12px;border:1px solid #ccc;border-radius:5px;font-size:13px}
+.empty{text-align:center;padding:40px;color:#888;font-size:14px}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin:2px}
+.tag-b{background:#e8eef5;color:#1B3A6B}.tag-g{background:#D9F0E6;color:#1A5C38}.tag-o{background:#FDEBD0;color:#C25B00}.tag-r{background:#FDECEA;color:#A32D2D}
+.section-hdr{background:#1B3A6B;color:#fff;padding:7px 12px;border-radius:4px;font-size:12px;font-weight:700;text-transform:uppercase;margin:14px 0 6px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#fff;border-radius:10px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto}
+.modal-box h2{color:#1B3A6B;margin-bottom:10px;font-size:16px}
+.modal-box textarea{width:100%;min-height:120px;padding:10px;border:1.5px solid #ccc;border-radius:6px;font-size:12px;font-family:monospace;resize:vertical}
+@media print{header,.btn,.tab,.breadcrumb,.no-print{display:none!important}.tab-content{display:block!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div style="cursor:pointer" onclick="showScreen('home')">
+    <h1>🌿 NutriClinic Pro</h1>
+    <p id="hdr-sub">Gestão de Pacientes · Anamnese Inteligente</p>
+  </div>
+  <div class="hdr-right">
+    <span class="breadcrumb" id="breadcrumb"></span>
+    <button class="btn btn-sec btn-sm no-print" onclick="showScreen('settings')">⚙ Config</button>
+    <button class="btn btn-sec btn-sm no-print" onclick="window.print()">🖨 Imprimir</button>
+  </div>
+</header>
+<main id="main-content"></main>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// INTERACTION DATABASE
+// ═══════════════════════════════════════════
+const INTER_DB=[
+  {keys:["metformina","glucoformin","glifage"],dep:["Vitamina B12","Folato"],mec:"Reduz absorção ileal de B12",cond:"Dosar B12 a cada 6m. Se <400 pg/mL: metilcobalamina 1.000 µg/dia",urg:"alta"},
+  {keys:["omeprazol","pantoprazol","esomeprazol","lansoprazol","rabeprazol"],dep:["B12","Magnésio","Cálcio","Ferro","Zinco"],mec:"Hipocloridria reduz absorção de micronutrientes",cond:"Painel nutricional completo. Discutir real necessidade com médico.",urg:"alta"},
+  {keys:["levotiroxina","puran","euthyrox","synthroid"],dep:["Absorção reduzida por Ca/Fe/Mg/fibra/soja"],mec:"Quelação reduz biodisponibilidade",cond:"Tomar em jejum 30-60 min antes do café. Separar Ca, Fe, fibras por ≥4h.",urg:"alta"},
+  {keys:["estatina","sinvastatina","atorvastatina","rosuvastatina","pravastatina"],dep:["Coenzima Q10","Vitamina D"],mec:"Inibição HMG-CoA reduz síntese de CoQ10",cond:"CoQ10 ubiquinol 100-200mg/dia. Monitorar VitD. Se mialgia: priorizar CoQ10.",urg:"alta"},
+  {keys:["warfarina","marevan","coumadin"],dep:["Vitamina K (antagonismo)"],mec:"Antagoniza vitamina K — VitK alimentar interfere no INR",cond:"MANTER VitK CONSTANTE. Não eliminar — monitorar INR com variações alimentares.",urg:"muito_alta"},
+  {keys:["imao","fenelzina","tranilcipromina"],dep:["Tiramina (crise hipertensiva)"],mec:"Inibição MAO impede metabolização da tiramina",cond:"DIETA SEM TIRAMINA: eliminar queijos curados, embutidos, vinho, chope, molho soja.",urg:"muito_alta"},
+  {keys:["prednisona","dexametasona","corticosteroide","betametasona"],dep:["Cálcio","Vitamina D","Magnésio","Zinco","Potássio","Proteína"],mec:"Aumenta excreção renal e catabolismo proteico",cond:"Ca+D suplementar obrigatório. Proteína ≥1,5g/kg. Monitorar eletrólitos.",urg:"alta"},
+  {keys:["furosemida","hidroclorotiazida","diurético"],dep:["Potássio","Magnésio","Zinco"],mec:"Tiazídicos depletam K/Mg/Zn",cond:"Monitorar eletrólitos. Aumentar K alimentar. Mg conforme dosagem.",urg:"alta"},
+  {keys:["losartana","enalapril","ieca","bra","captopril"],dep:["Potássio retido","Zinco"],mec:"IECA/BRA retêm K via aldosterona",cond:"CUIDADO com K e sal substituto (cloreto de K). Zinco conforme avaliação.",urg:"alta"},
+  {keys:["ciclosporina","tacrolimus"],dep:["Grapefruit/hipericão alteram nível"],mec:"Inibição CYP3A4 pelo grapefruit",cond:"CONTRAINDICAR grapefruit e hipericão absolutamente.",urg:"muito_alta"},
+  {keys:["fenitoina","fenobarbital","carbamazepina","valproato"],dep:["Vitamina D","Folato","Vitamina K","Carnitina"],mec:"Indutores enzimáticos aumentam catabolismo",cond:"Folato (metilfolato) + VitD obrigatório. Monitorar Ca/ossos.",urg:"alta"},
+  {keys:["amoxicilina","azitromicina","ciprofloxacino","antibiotico"],dep:["Microbiota","Vitamina K2","Vitaminas B"],mec:"Disbiose por eliminação de bactérias produtoras",cond:"Probiótico durante e 4 semanas após. Separar por 2h.",urg:"media"},
+  {keys:["hipericao","hypericum","erva de sao joao"],dep:["Pílula/warfarina/ciclosporina — reduz nível"],mec:"Indutor potente CYP3A4",cond:"CONTRAINDICAR com pílula, anticoagulante, imunossupressor, antirretroviral.",urg:"muito_alta"},
+  {keys:["ginkgo biloba","ginkgo"],dep:["Anticoagulação potencializada"],mec:"Inibe agregação plaquetária",cond:"Contraindicar com warfarina/AAS. Suspender 2 sem antes de cirurgia.",urg:"alta"},
+  {keys:["omega 3","omega-3","oleo de peixe"],dep:["Sangramento (>3g/dia + anticoagulante)"],mec:"EPA/DHA inibem agregação plaquetária",cond:"Informar médico se dose >3g/dia + anticoagulante. Suspender 2 sem antes de cirurgia.",urg:"media"},
+  {keys:["equinacea","echinacea"],dep:["Antagoniza imunossupressores"],mec:"Estimula sistema imune",cond:"CONTRAINDICAR em transplantados, lúpus, artrite, imunossupressão.",urg:"alta"},
+  {keys:["ferro","sulfato ferroso","fumarato ferroso"],dep:["Zn/Ca/Mg (absorção reduzida)"],mec:"Competição por transportores DMT-1",cond:"Tomar em jejum com VitC. Separar de Ca, Zn, Mg, fibras por ≥2h.",urg:"media"},
+  {keys:["calcio","carbonato de calcio","citrato de calcio"],dep:["Fe/Zn/Mg/levotiroxina (absorção reduzida)"],mec:"Competição iônica intestinal",cond:"Separar de Fe, Zn e levotiroxina por ≥2h. Preferir citrato de Ca.",urg:"media"},
+  {keys:["laxante","bisacodil","sene","lactulose"],dep:["Potássio","Magnésio","Vitaminas lipossolúveis"],mec:"Uso crônico reduz absorção",cond:"Investigar causa. Aumentar fibras + água + Mg. Evitar laxante crônico.",urg:"media"},
+];
+
+const COND_LABELS={
+  "cond-dm":"Diabetes","cond-prediab":"Pré-diabetes","cond-dislipi":"Colesterol/TG altos",
+  "cond-has":"Pressão alta","cond-obes":"Sobrepeso/Obesidade","cond-tireoide":"Problema na tireoide",
+  "cond-sop":"SOP","cond-gota":"Ácido úrico / Gota","cond-figado":"Gordura no fígado",
+  "cond-refluxo":"Refluxo/Gastrite","cond-sii":"Intestino irritável","cond-dii":"DII (Crohn/Colite)",
+  "cond-celiaca":"Doença celíaca","cond-vesicula":"Pedras na vesícula","cond-rim":"Doença renal",
+  "cond-osteo":"Osteoporose","cond-anemia":"Anemia","cond-coracao":"Doença cardíaca",
+  "cond-mental":"Depressão/Ansiedade","cond-cancer":"Câncer/Oncológico","cond-apneia":"Apneia do sono",
+};
+
+const SINT_LABELS={
+  "sint-fadiga":"Fadiga crônica","sint-fraqueza":"Fraqueza muscular","sint-sonolencia":"Sonolência diurna",
+  "sint-perda_peso":"Perda de peso involuntária","sint-ganho_peso":"Ganho de peso inexplicável",
+  "sint-palpitacao":"Palpitações","sint-falta_ar":"Falta de ar","sint-dor_peito":"Dor no peito",
+  "sint-inchaço":"Edema/inchaço","sint-tontura":"Tontura/desmaios",
+  "sint-constipacao":"Constipação","sint-diarreia":"Diarreia crônica","sint-gases":"Gases/distensão",
+  "sint-dor_abdom":"Dor abdominal","sint-azia":"Azia/refluxo","sint-nausea":"Náusea",
+  "sint-esteatorreia":"Fezes gordurosas","sint-sangue_fezes":"Sangue nas fezes",
+  "sint-brain_fog":"Brain fog","sint-memoria":"Perda de memória","sint-irritab":"Irritabilidade",
+  "sint-humor":"Depressão/ansiedade","sint-insonia":"Insônia","sint-enxaqueca":"Enxaqueca",
+  "sint-queda_cabelo":"Queda de cabelo","sint-cabelo_fino":"Cabelo fino","sint-unhas":"Unhas frágeis",
+  "sint-pele_seca":"Pele seca","sint-acne":"Acne","sint-hematomas":"Hematomas fáceis",
+  "sint-cicatrizacao":"Cicatrização lenta","sint-ictericia":"Icterícia",
+  "sint-dor_ossea":"Dores ósseas","sint-caimbras":"Cãibras","sint-mialgia":"Mialgia",
+  "sint-fraqueza_mmii":"Fraqueza em pernas","sint-articulacao":"Dores articulares",
+  "sint-estomatite":"Feridas cantos da boca","sint-glossite":"Glossite","sint-aftas":"Aftas",
+  "sint-gengiva":"Gengiva sangrante","sint-paladar":"Perda de paladar/olfato","sint-sede":"Sede excessiva",
+  "sint-formigamento":"Formigamento/dormência","sint-tremor":"Tremores","sint-visao":"Visão embaçada",
+  "sint-poliuria":"Urinação excessiva","sint-espuma_urina":"Espuma na urina","sint-epistaxe":"Sangramento nasal",
+};
+
+const SINT_DEF={
+  "sint-fadiga":["Ferro/Ferritina","Vitamina B12","Vitamina D","Magnésio","CoQ10","Tiamina B1"],
+  "sint-fraqueza":["Vitamina D","Magnésio","Proteína","Potássio"],
+  "sint-sonolencia":["Vitamina B12","Ferro","Vitamina D","Magnésio"],
+  "sint-queda_cabelo":["Ferro/Ferritina","Zinco","Biotina","Proteína","Vitamina D"],
+  "sint-cabelo_fino":["Ferro","Zinco","Biotina","Proteína"],
+  "sint-unhas":["Ferro","Zinco","Biotina","Vitamina C"],
+  "sint-pele_seca":["Vitamina A","Vitamina E","Ácidos Graxos Essenciais","Zinco"],
+  "sint-brain_fog":["Vitamina B12","Vitamina D","Ferro","Ômega-3","Magnésio"],
+  "sint-memoria":["Vitamina B12","Folato","Ômega-3","Colina"],
+  "sint-insonia":["Magnésio","Vitamina D","Zinco","Triptofano"],
+  "sint-caimbras":["Magnésio","Potássio","Cálcio","Vitamina D"],
+  "sint-constipacao":["Fibras","Magnésio","Probióticos"],
+  "sint-gases":["Enzimas digestivas","Probióticos","Zinco"],
+  "sint-dor_ossea":["Vitamina D","Cálcio","Magnésio","Vitamina K2"],
+  "sint-estomatite":["Vitamina B2","Ferro","Zinco","Vitamina B12"],
+  "sint-glossite":["Vitamina B12","Folato","Vitamina B2","Ferro","Niacina"],
+  "sint-aftas":["Ferro","Vitamina B12","Folato","Zinco"],
+  "sint-gengiva":["Vitamina C","Vitamina K"],
+  "sint-formigamento":["Vitamina B12","Vitamina B6","Ácido alfa-lipóico"],
+  "sint-palpitacao":["Magnésio","Potássio","Coenzima Q10"],
+  "sint-acne":["Zinco","Vitamina A","Ômega-3"],
+  "sint-hematomas":["Vitamina C","Vitamina K"],
+  "sint-cicatrizacao":["Vitamina C","Zinco","Proteína","Vitamina A"],
+  "sint-sede":["Potássio","Magnésio — investigar glicemia"],
+  "sint-humor":["Vitamina D","Magnésio","Ômega-3","Vitamina B12","Zinco"],
+};
+
+// ═══════════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════════
+const DB_KEY='nutriClinicDB_v2';
+function loadDB(){ try{ return JSON.parse(localStorage.getItem(DB_KEY)||'{"patients":{},"settings":{}}'); }catch(e){ return {patients:{},settings:{}}; }}
+function saveDB(db){ localStorage.setItem(DB_KEY,JSON.stringify(db)); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function today(){ return new Date().toISOString().split('T')[0]; }
+function fmtDate(d){ if(!d) return ''; const [y,m,day]=d.split('-'); return `${day}/${m}/${y}`; }
+function calcAge(dob){ if(!dob) return '--'; const d=new Date(dob),n=new Date(); let a=n.getFullYear()-d.getFullYear(); if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate())) a--; return a; }
+function initials(n){ return (n||'?').split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function showScreen(screen,...args){
+  const mc=document.getElementById('main-content');
+  const bc=document.getElementById('breadcrumb');
+  if(screen==='home'){ bc.textContent=''; mc.innerHTML=renderHome(); }
+  else if(screen==='patient'){ bc.textContent='Pacientes › '+(loadDB().patients[args[0]]?.name||''); mc.innerHTML=renderPatient(args[0]); }
+  else if(screen==='new-patient'){ bc.textContent='Novo Paciente'; mc.innerHTML=renderNewPatient(); }
+  else if(screen==='consult'){ bc.textContent=(loadDB().patients[args[0]]?.name||'')+' › '+fmtDate(args[1]); mc.innerHTML=renderConsult(args[0],args[1]); }
+  else if(screen==='report'){ bc.textContent=(loadDB().patients[args[0]]?.name||'')+' › Relatório'; mc.innerHTML=renderReport(args[0]); }
+  else if(screen==='settings'){ bc.textContent='Configurações'; mc.innerHTML=renderSettings(); }
+  window.scrollTo(0,0);
+}
+function getPatient(id){ return loadDB().patients[id]; }
+
+// ═══════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════
+function renderHome(){
+  const db=loadDB();
+  const pats=Object.values(db.patients).sort((a,b)=>a.name.localeCompare(b.name));
+  const fl=db.settings?.fullLink||db.settings?.formUrl||'';
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+    <h2 style="font-size:18px;color:#1B3A6B">Meus Pacientes</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sec" onclick="showImportModal()">📥 Importar Anamnese</button>
+      <button class="btn btn-grn" onclick="showScreen('new-patient')">+ Novo Paciente</button>
+    </div>
+  </div>
+  ${fl
+    ?`<div class="alert alert-ok" style="margin-bottom:12px"><strong>🔗 Link do formulário:</strong>
+       <span style="font-family:monospace;font-size:12px"> ${fl}</span>
+       <button class="btn btn-sec btn-sm" style="margin-left:8px" onclick="navigator.clipboard.writeText('${fl}').then(()=>alert('Link copiado!'))">Copiar</button></div>`
+    :`<div class="alert alert-warn" style="margin-bottom:12px"><strong>⚙</strong> Configure o link do formulário em
+       <a href="#" onclick="showScreen('settings');return false" style="color:#C25B00">Configurações</a> para compartilhar com pacientes.</div>`}
+  <div class="search-bar"><input type="text" id="pat-search" placeholder="Buscar paciente..." oninput="filterPatients(this.value)"></div>
+  <div id="pat-list">
+  ${pats.length===0
+    ?`<div class="empty">Nenhum paciente cadastrado.<br>Clique em <strong>+ Novo Paciente</strong> ou <strong>📥 Importar Anamnese</strong> para começar.</div>`
+    :pats.map(p=>{
+      const cons=Object.keys(p.consultations||{}).length;
+      const last=Object.keys(p.consultations||{}).sort().pop();
+      const objs=(p.objectives||[]);
+      return `<div class="pat-card" onclick="showScreen('patient','${p.id}')">
+        <div class="pat-avatar">${initials(p.name)}</div>
+        <div class="pat-info">
+          <div class="pat-name">${p.name}</div>
+          <div class="pat-meta">${calcAge(p.dob)} anos · ${p.sex==='F'?'Feminino':p.sex==='M'?'Masculino':p.sex||'--'} · ${p.phone||p.tel||''}</div>
+          ${objs.length?`<div style="margin-top:4px">${objs.slice(0,3).map(o=>`<span class="tag tag-b">${o}</span>`).join('')}</div>`:''}
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-size:12px;color:#666">${cons} consulta${cons!==1?'s':''}</div>
+          ${last?`<div style="font-size:11px;color:#999">Última: ${fmtDate(last)}</div>`:''}
+          ${p._fromForm?`<span class="tag tag-g" style="font-size:10px">Formulário ✓</span>`:''}
+        </div>
+        <span class="pat-badge">Ver →</span>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function filterPatients(q){
+  q=q.toLowerCase();
+  document.querySelectorAll('.pat-card').forEach(el=>{ el.style.display=el.textContent.toLowerCase().includes(q)?'':'none'; });
+}
+
+// ═══════════════════════════════════════════
+// IMPORT MODAL
+// ═══════════════════════════════════════════
+function showImportModal(){
+  document.body.insertAdjacentHTML('beforeend',`
+  <div class="modal-overlay" id="import-modal" onclick="if(event.target.id==='import-modal')closeModal()">
+    <div class="modal-box">
+      <h2>📥 Importar Anamnese do Paciente</h2>
+      <p style="font-size:13px;color:#666;margin-bottom:10px">Cole aqui o código <strong>NFC:...</strong> que o paciente enviou pelo WhatsApp:</p>
+      <textarea id="import-code" placeholder="Cole o código aqui (começa com NFC:)"></textarea>
+      <div id="import-error" style="color:#A32D2D;font-size:13px;margin:6px 0;min-height:18px"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-grn" onclick="importFromCode()">✓ Importar</button>
+        <button class="btn btn-sec" onclick="closeModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>`);
+}
+function closeModal(){ document.getElementById('import-modal')?.remove(); }
+
+function importFromCode(){
+  const raw=(document.getElementById('import-code').value||'').trim();
+  const err=document.getElementById('import-error');
+  if(!raw.startsWith('NFC:')){ err.textContent='Código inválido — deve começar com "NFC:"'; return; }
+  try{
+    const json=decodeURIComponent(escape(atob(raw.slice(4))));
+    const d=JSON.parse(json);
+    if(!d.nm){ err.textContent='Código incompleto — nome não encontrado.'; return; }
+    const db=loadDB();
+    const id=uid();
+    const objectives=(d.obj||[]).map(o=>o.replace('obj-','').replace(/_/g,' '));
+    db.patients[id]={id,name:d.nm,dob:d.dob,sex:d.sex,phone:d.tel,email:d.email,
+      cpf:d.cpf,rg:d.rg,address:d.end||{},ref:d.ref,objectives,consultations:{},_fromForm:true};
+    const cdate=d.ts?d.ts.split('T')[0]:today();
+    db.patients[id].consultations[cdate]={
+      queixa:d.mot||'',obj:objectives,
+      cond:(d.cond||[]).filter(c=>c!=='cond-nenhum'),
+      meds:(d.meds||[]).map(m=>({nome:m.n,tipo:m.t,dose:m.d,freq:m.f,tempo:''})),
+      sint:d.sint||[],hab:d.dieta||[],
+      af:d.af||'',fumo:d.fumo||'',alcool:d.alc||'',sono:d.sono||'',estresse:d.stress||'',
+      ciclo:d.ciclo||'',aco:d.aco||'',gest:d.gest||'',
+      obs:[d.aversao?'Aversões: '+d.aversao:'',d.obs||''].filter(Boolean).join('\n'),
+      _fromForm:true,_formTimestamp:d.ts
+    };
+    saveDB(db); closeModal(); showScreen('patient',id);
+  }catch(e){ err.textContent='Erro ao decodificar. Verifique se o código foi copiado corretamente.'; }
+}
+
+// ═══════════════════════════════════════════
+// NEW PATIENT
+// ═══════════════════════════════════════════
+function renderNewPatient(){
+  return `
+  <div class="card">
+    <h3>Cadastrar Novo Paciente</h3>
+    <div class="fgrid">
+      <div class="field"><label>Nome completo *</label><input id="np-name" type="text"></div>
+      <div class="field"><label>Data de nascimento</label><input id="np-dob" type="date"></div>
+      <div class="field"><label>Sexo biológico</label>
+        <select id="np-sex"><option value="">--</option><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
+      <div class="field"><label>CPF</label><input id="np-cpf" type="text" placeholder="000.000.000-00"></div>
+      <div class="field"><label>WhatsApp</label><input id="np-phone" type="tel"></div>
+      <div class="field"><label>E-mail</label><input id="np-email" type="email"></div>
+      <div class="field"><label>Encaminhado por</label><input id="np-ref" type="text"></div>
+    </div>
+    <div class="sub" style="margin-top:12px">Objetivos</div>
+    <div class="chk-grid">
+      ${["Emagrecimento","Ganho de massa","Controle metabólico","Saúde geral","Fertilidade/gestação","Performance esportiva","Longevidade","Doença específica"].map(o=>`<label><input type="checkbox" class="np-obj" value="${o}"> ${o}</label>`).join('')}
+    </div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn btn-grn" onclick="saveNewPatient()">✓ Cadastrar</button>
+      <button class="btn btn-sec" onclick="showScreen('home')">Cancelar</button>
+    </div>
+  </div>`;
+}
+function saveNewPatient(){
+  const name=document.getElementById('np-name').value.trim();
+  if(!name){ alert('Informe o nome.'); return; }
+  const db=loadDB(); const id=uid();
+  db.patients[id]={id,name,dob:document.getElementById('np-dob').value,
+    sex:document.getElementById('np-sex').value,cpf:document.getElementById('np-cpf').value,
+    phone:document.getElementById('np-phone').value,email:document.getElementById('np-email').value,
+    ref:document.getElementById('np-ref').value,
+    objectives:Array.from(document.querySelectorAll('.np-obj:checked')).map(e=>e.value),
+    consultations:{}};
+  saveDB(db); showScreen('patient',id);
+}
+
+// ═══════════════════════════════════════════
+// PATIENT PROFILE
+// ═══════════════════════════════════════════
+function renderPatient(pid){
+  const p=getPatient(pid);
+  if(!p) return '<div class="empty">Paciente não encontrado.</div>';
+  const cons=Object.entries(p.consultations||{}).sort((a,b)=>b[0].localeCompare(a[0]));
+  const sexLbl=p.sex==='F'?'Feminino':p.sex==='M'?'Masculino':p.sex||'--';
+  return `
+  <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+    <div style="flex:1;min-width:280px">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+          <div class="pat-avatar" style="width:54px;height:54px;font-size:18px">${initials(p.name)}</div>
+          <div>
+            <div style="font-size:18px;font-weight:700">${p.name}</div>
+            <div style="font-size:13px;color:#666">${calcAge(p.dob)} anos · ${sexLbl}</div>
+            ${p.phone||p.tel?`<div style="font-size:12px;color:#888">${p.phone||p.tel}</div>`:''}
+            ${p.cpf?`<div style="font-size:12px;color:#888">CPF: ${p.cpf}</div>`:''}
+            ${p.email?`<div style="font-size:12px;color:#888">${p.email}</div>`:''}
+          </div>
+        </div>
+        ${(p.objectives||[]).length?`<div style="margin-bottom:10px">${p.objectives.map(o=>`<span class="tag tag-b">${o}</span>`).join('')}</div>`:''}
+        ${p._fromForm?`<div class="alert alert-ok" style="margin-bottom:10px;font-size:12px"><strong>✓ Preencheu o formulário online</strong></div>`:''}
+        ${p.address?.r?`<div style="font-size:12px;color:#666;margin-bottom:10px">📍 ${p.address.r}${p.address.n?', '+p.address.n:''} — ${p.address.ci||''} ${p.address.uf||''}</div>`:''}
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-grn btn-sm" onclick="newConsult('${pid}')">+ Nova Consulta</button>
+          <button class="btn btn-pri btn-sm" onclick="showScreen('report','${pid}')">📋 Relatório</button>
+          <button class="btn btn-red btn-sm" onclick="deletePatient('${pid}')">🗑</button>
+        </div>
+      </div>
+    </div>
+    <div style="flex:2;min-width:320px">
+      <div class="card">
+        <h3>Consultas (${cons.length})</h3>
+        ${cons.length===0
+          ?`<div class="empty" style="padding:20px">Nenhuma consulta.<br><button class="btn btn-grn btn-sm" onclick="newConsult('${pid}')">+ Nova Consulta</button></div>`
+          :cons.map(([date,c])=>`
+          <div class="consult-item" onclick="showScreen('consult','${pid}','${date}')">
+            <div class="consult-date">${fmtDate(date)}</div>
+            <div class="consult-info">
+              ${c._fromForm?`<span class="tag tag-g" style="font-size:10px;margin-right:4px">Via formulário</span>`:''}
+              ${c.queixa?`<span>${c.queixa.slice(0,60)}${c.queixa.length>60?'...':''}</span>`:`<span style="color:#888">Anamnese registrada</span>`}
+              ${(c.cond||[]).length?`<div style="margin-top:3px">${c.cond.slice(0,3).map(x=>`<span class="tag tag-b" style="font-size:10px">${COND_LABELS[x]||x}</span>`).join('')}</div>`:''}
+            </div>
+            <span style="color:#1B3A6B;font-size:18px">›</span>
+          </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+function newConsult(pid){
+  const d=today(); const db=loadDB();
+  if(!db.patients[pid].consultations) db.patients[pid].consultations={};
+  if(!db.patients[pid].consultations[d]) db.patients[pid].consultations[d]={};
+  saveDB(db); showScreen('consult',pid,d);
+}
+function deletePatient(pid){
+  if(!confirm('Excluir paciente e todos os dados?')) return;
+  const db=loadDB(); delete db.patients[pid]; saveDB(db); showScreen('home');
+}
+
+// ═══════════════════════════════════════════
+// CONSULTA
+// ═══════════════════════════════════════════
+function renderConsult(pid,date){
+  const p=getPatient(pid);
+  const s=(p?.consultations||{})[date]||{};
+  const ck=(cls,v)=>(s[cls]||[]).includes(v)?'checked':'';
+  const inp=(id,d='')=>s[id]||d;
+  const sel=(id,v)=>s[id]===v?'selected':'';
+  const condList=[
+    ["cond-dm","Diabetes"],["cond-prediab","Pré-diabetes / açúcar alto"],
+    ["cond-dislipi","Colesterol/triglicerídeos altos"],["cond-has","Pressão alta"],
+    ["cond-obes","Sobrepeso/Obesidade"],["cond-tireoide","Problema na tireoide"],
+    ["cond-sop","SOP"],["cond-gota","Ácido úrico / Gota"],["cond-figado","Gordura no fígado"],
+    ["cond-refluxo","Refluxo/Gastrite"],["cond-sii","Intestino irritável"],["cond-dii","DII (Crohn/Colite)"],
+    ["cond-celiaca","Doença celíaca"],["cond-vesicula","Pedras na vesícula"],["cond-rim","Doença renal"],
+    ["cond-osteo","Osteoporose"],["cond-anemia","Anemia"],["cond-coracao","Doença cardíaca"],
+    ["cond-mental","Depressão/Ansiedade"],["cond-cancer","Câncer/Oncológico"],["cond-apneia","Apneia do sono"],
+  ];
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div>
+      <button class="btn btn-sec btn-sm" onclick="showScreen('patient','${pid}')">← Voltar</button>
+      <strong style="margin-left:10px">${p.name}</strong> — ${fmtDate(date)}
+      ${s._fromForm?`<span class="tag tag-g" style="margin-left:6px">Via formulário</span>`:''}
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-grn" onclick="saveConsult('${pid}','${date}')">💾 Salvar</button>
+      <button class="btn btn-pri" onclick="saveAndReport('${pid}','${date}')">📋 Salvar + Relatório</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'ct0')">1·Queixa</div>
+    <div class="tab" onclick="switchTab(this,'ct1')">2·Condições</div>
+    <div class="tab" onclick="switchTab(this,'ct2')">3·Medicamentos</div>
+    <div class="tab" onclick="switchTab(this,'ct3')">4·Sintomas</div>
+    <div class="tab" onclick="switchTab(this,'ct4')">5·Medidas/Exames</div>
+    <div class="tab" onclick="switchTab(this,'ct5')">6·Hábitos/Vida</div>
+  </div>
+  <!-- TAB 1 -->
+  <div class="tab-content active" id="ct0"><div class="card">
+    <h3>Queixa e Objetivos</h3>
+    ${s._fromForm?`<div class="alert alert-ok"><strong>✓ Dados importados do formulário.</strong> Complemente com informações da consulta.</div>`:''}
+    <div class="field" style="margin-bottom:10px"><label>Queixa / motivo</label><textarea id="c-queixa">${inp('queixa')}</textarea></div>
+    <div class="sub">Objetivos</div>
+    <div class="chk-grid">${["Emagrecimento","Ganho de massa muscular","Controle metabólico","Saúde geral","Fertilidade/gestação","Performance esportiva","Longevidade","Doença específica"].map(o=>`<label><input type="checkbox" class="c-obj" value="${o}" ${(s.obj||[]).includes(o)?'checked':''}> ${o}</label>`).join('')}</div>
+    <div class="sub" style="margin-top:10px">Cirurgias</div>
+    <div class="chk-grid">${[["cir-bariatrica","Bariátrica"],["cir-vesicula","Colecistectomia"],["cir-intestino","Ressecção intestinal"],["cir-tireoide","Tireoidectomia"],["cir-utero","Histerectomia/Ooforectomia"]].map(([v,l])=>`<label><input type="checkbox" class="c-cir" value="${v}" ${ck('cir',v)}> ${l}</label>`).join('')}</div>
+  </div></div>
+  <!-- TAB 2 -->
+  <div class="tab-content" id="ct1"><div class="card">
+    <h3>Condições Clínicas</h3>
+    <div class="chk-grid">${condList.map(([v,l])=>`<label><input type="checkbox" class="c-cond" value="${v}" ${ck('cond',v)}> ${l}</label>`).join('')}</div>
+    <div class="sub" style="margin-top:10px">Histórico familiar</div>
+    <div class="chk-grid">${[["fam-dm","Diabetes"],["fam-has","HAS"],["fam-dislipi","Colesterol alto"],["fam-coracao","Cardiopatia"],["fam-cancer","Câncer"],["fam-osteo","Osteoporose"],["fam-obes","Obesidade"]].map(([v,l])=>`<label><input type="checkbox" class="c-fam" value="${v}" ${ck('fam',v)}> ${l}</label>`).join('')}</div>
+  </div></div>
+  <!-- TAB 3 -->
+  <div class="tab-content" id="ct2"><div class="card">
+    <h3>Medicamentos, Suplementos e Fitoterápicos</h3>
+    <p style="font-size:12px;color:#C25B00;margin-bottom:10px">⚠ Incluir TUDO: receita, sem receita, chás, fitoterápicos e suplementos</p>
+    <table><thead><tr><th>Produto</th><th>Tipo</th><th>Dose</th><th>Frequência</th><th>Tempo</th><th></th></tr></thead>
+    <tbody id="med-tbody">${(s.meds||[]).map(m=>`<tr>
+      <td><input value="${m.nome||''}" style="width:100%;border:1px solid #ddd;border-radius:3px;padding:4px"></td>
+      <td><select style="border:1px solid #ddd;border-radius:3px;padding:4px"><option>--</option>
+        <option ${m.tipo==='medicamento'||m.tipo==='med'?'selected':''} value="medicamento">Medicamento</option>
+        <option ${m.tipo==='suplemento'||m.tipo==='supl'?'selected':''} value="suplemento">Suplemento</option>
+        <option ${m.tipo==='fitoterapico'||m.tipo==='fito'?'selected':''} value="fitoterapico">Fitoterápico</option></select></td>
+      <td><input value="${m.dose||''}" style="width:90px;border:1px solid #ddd;border-radius:3px;padding:4px"></td>
+      <td><input value="${m.freq||''}" style="width:90px;border:1px solid #ddd;border-radius:3px;padding:4px"></td>
+      <td><input value="${m.tempo||''}" style="width:70px;border:1px solid #ddd;border-radius:3px;padding:4px"></td>
+      <td><button onclick="this.closest('tr').remove()" style="background:#fee;border:none;cursor:pointer;color:#a33;padding:3px 8px;border-radius:3px">✕</button></td>
+    </tr>`).join('')}</tbody></table>
+    <button class="btn btn-sec btn-sm" style="margin-top:8px" onclick="addMedRow()">+ Adicionar</button>
+  </div></div>
+  <!-- TAB 4 -->
+  <div class="tab-content" id="ct3"><div class="card">
+    <h3>Sintomas</h3>
+    ${[
+      ["Energia/Disposição",[["sint-fadiga","Fadiga crônica"],["sint-fraqueza","Fraqueza muscular"],["sint-sonolencia","Sonolência excessiva"],["sint-perda_peso","Perda de peso involuntária"],["sint-ganho_peso","Ganho de peso inexplicável"]]],
+      ["Pele/Cabelo/Unhas",[["sint-queda_cabelo","Queda de cabelo"],["sint-cabelo_fino","Cabelo fino/quebradiço"],["sint-unhas","Unhas frágeis"],["sint-pele_seca","Pele seca"],["sint-acne","Acne"],["sint-hematomas","Hematomas fáceis"],["sint-cicatrizacao","Cicatrização lenta"],["sint-ictericia","Icterícia"]]],
+      ["Boca/Mucosas",[["sint-estomatite","Feridas cantos da boca"],["sint-glossite","Glossite"],["sint-aftas","Aftas repetidas"],["sint-gengiva","Gengiva sangrante"],["sint-paladar","Perda de paladar/olfato"]]],
+      ["Digestão",[["sint-constipacao","Constipação"],["sint-diarreia","Diarreia crônica"],["sint-gases","Gases/distensão"],["sint-dor_abdom","Dor abdominal"],["sint-azia","Azia/refluxo"],["sint-nausea","Náusea"],["sint-esteatorreia","Fezes gordurosas"],["sint-sangue_fezes","Sangue nas fezes"]]],
+      ["Cardiovascular",[["sint-palpitacao","Palpitações"],["sint-falta_ar","Falta de ar"],["sint-dor_peito","Dor no peito"],["sint-inchaço","Edema"],["sint-tontura","Tontura/desmaios"]]],
+      ["Neurológico/Humor",[["sint-brain_fog","Brain fog"],["sint-memoria","Perda de memória"],["sint-irritab","Irritabilidade"],["sint-humor","Depressão/ansiedade"],["sint-insonia","Insônia"],["sint-enxaqueca","Enxaqueca"],["sint-formigamento","Formigamento"],["sint-tremor","Tremores"],["sint-visao","Visão embaçada"]]],
+      ["Ósseo/Muscular",[["sint-dor_ossea","Dores ósseas"],["sint-caimbras","Cãibras"],["sint-mialgia","Mialgia"],["sint-fraqueza_mmii","Fraqueza em pernas"],["sint-articulacao","Dores articulares"]]],
+      ["Hormonal/Renal",[["sint-sede","Sede excessiva"],["sint-poliuria","Urinação excessiva"],["sint-espuma_urina","Espuma na urina"],["sint-epistaxe","Sangramento nasal"]]],
+    ].map(([sec,items])=>`<div class="sub">${sec}</div><div class="chk-grid">${items.map(([v,l])=>`<label><input type="checkbox" class="c-sint" value="${v}" ${ck('sint',v)}> ${l}</label>`).join('')}</div>`).join('')}
+  </div></div>
+  <!-- TAB 5 -->
+  <div class="tab-content" id="ct4">
+  <div class="card"><h3>Antropometria</h3>
+  <div class="fgrid">${[["c-peso","Peso (kg)"],["c-altura","Altura (m)"],["c-ca","Circ. abdominal (cm)"],["c-cq","Circ. quadril (cm)"],["c-pgc","% Gordura"],["c-cp","Circ. panturrilha (cm)"]].map(([id,l])=>`<div class="field"><label>${l}</label><input type="number" id="${id}" value="${inp(id.slice(2))}" step="0.1"></div>`).join('')}</div></div>
+  <div class="card"><h3>Exames Bioquímicos</h3>
+  <div class="sub">Metabolismo</div><div class="fgrid">${[["c-glicemia","Glicemia (mg/dL)"],["c-insulina","Insulina (µU/mL)"],["c-hba1c","HbA1c (%)"],["c-ac_urico","Ác. úrico (mg/dL)"]].map(([id,l])=>`<div class="field"><label>${l}</label><input type="number" id="${id}" value="${inp(id.slice(2))}" step="0.1"></div>`).join('')}</div>
+  <div class="sub">Lipídios</div><div class="fgrid">${[["c-ct","CT"],["c-ldl","LDL-c"],["c-hdl","HDL-c"],["c-tg","TG"]].map(([id,l])=>`<div class="field"><label>${l} (mg/dL)</label><input type="number" id="${id}" value="${inp(id.slice(2))}" step="1"></div>`).join('')}</div>
+  <div class="sub">Tireoide</div><div class="fgrid">${[["c-tsh","TSH (µUI/mL)"],["c-t4l","T4L (ng/dL)"],["c-t3l","T3L (pg/mL)"]].map(([id,l])=>`<div class="field"><label>${l}</label><input type="number" id="${id}" value="${inp(id.slice(2))}" step="0.01"></div>`).join('')}</div>
+  <div class="sub">Micronutrientes/Outros</div><div class="fgrid">${[["c-vitd","VitD (ng/mL)"],["c-b12","B12 (pg/mL)"],["c-ferritina","Ferritina (ng/mL)"],["c-mgv","Mg (mg/dL)"],["c-zinco","Zinco (µg/dL)"],["c-folato","Folato (ng/mL)"],["c-pcr","PCR-us (mg/L)"],["c-homocis","Homocisteína (µmol/L)"],["c-tfg","TFG (mL/min)"],["c-hemoglobina","Hemoglobina (g/dL)"]].map(([id,l])=>`<div class="field"><label>${l}</label><input type="number" id="${id}" value="${inp(id.slice(2))}" step="0.1"></div>`).join('')}</div>
+  </div></div>
+  <!-- TAB 6 -->
+  <div class="tab-content" id="ct5"><div class="card">
+    <h3>Hábitos Alimentares e Estilo de Vida</h3>
+    <div class="sub">Padrão alimentar</div>
+    <div class="chk-grid">${[["dieta-boa","Variada/equilibrada"],["dieta-media","Razoável c/ ultraprocessados"],["dieta-irregular","Irregular/pulo refeições"],["dieta-ruim","Fritura/fast food/açúcar"],["dieta-especial","Dieta específica"]].map(([v,l])=>`<label><input type="checkbox" class="c-hab" value="${v}" ${ck('hab',v)}> ${l}</label>`).join('')}</div>
+    <div class="sub" style="margin-top:10px">Atividade física</div>
+    <div class="chk-grid">${[["af-sed","Sedentário"],["af-leve","Leve"],["af-mod","Moderado (3x/sem)"],["af-int","Intenso (5x+)"],["af-atleta","Atleta"]].map(([v,l])=>`<label><input type="radio" name="c-af" value="${v}" ${s.af===v?'checked':''}> ${l}</label>`).join('')}</div>
+    <div class="fgrid" style="margin-top:10px">
+      <div class="field"><label>Tabagismo</label><select id="c-fumo"><option value="">--</option><option value="fumo-nao" ${sel('fumo','fumo-nao')}>Não</option><option value="fumo-ex" ${sel('fumo','fumo-ex')}>Ex-fumante</option><option value="fumo-sim" ${sel('fumo','fumo-sim')}>Fumante</option></select></div>
+      <div class="field"><label>Álcool</label><select id="c-alcool"><option value="">--</option><option value="alc-nao" ${sel('alcool','alc-nao')}>Abstêmio</option><option value="alc-leve" ${sel('alcool','alc-leve')}>Eventual</option><option value="alc-fds" ${sel('alcool','alc-fds')}>Fins de semana</option><option value="alc-pesado" ${sel('alcool','alc-pesado')}>Frequente</option></select></div>
+      <div class="field"><label>Sono</label><select id="c-sono"><option value="">--</option><option value="sono-menos5" ${sel('sono','sono-menos5')}>&lt;5h</option><option value="sono-5a6" ${sel('sono','sono-5a6')}>5-6h</option><option value="sono-7a8" ${sel('sono','sono-7a8')}>7-8h</option><option value="sono-mais9" ${sel('sono','sono-mais9')}>&gt;9h</option></select></div>
+      <div class="field"><label>Estresse (1-10)</label><input type="number" id="c-estresse" min="1" max="10" value="${inp('estresse')}"></div>
+    </div>
+    <div class="sub" style="margin-top:10px">Saúde feminina</div>
+    <div class="fgrid">
+      <div class="field"><label>Ciclo menstrual</label><select id="c-ciclo"><option value="">--</option><option value="ciclo-regular" ${sel('ciclo','ciclo-regular')}>Regular</option><option value="ciclo-irregular" ${sel('ciclo','ciclo-irregular')}>Irregular</option><option value="ciclo-nao" ${sel('ciclo','ciclo-nao')}>Não menstrua</option></select></div>
+      <div class="field"><label>Anticoncepcional/Hormônio</label><select id="c-aco"><option value="">--</option><option value="aco-nao" ${sel('aco','aco-nao')}>Não</option><option value="aco-pilula" ${sel('aco','aco-pilula')}>Pílula</option><option value="aco-diu" ${sel('aco','aco-diu')}>DIU hormonal</option><option value="aco-reposicao" ${sel('aco','aco-reposicao')}>Reposição hormonal</option></select></div>
+      <div class="field"><label>Gestação</label><select id="c-gest"><option value="">--</option><option value="gest-nao" ${sel('gest','gest-nao')}>Não</option><option value="gest-grav" ${sel('gest','gest-grav')}>Grávida</option><option value="gest-amam" ${sel('gest','gest-amam')}>Amamentando</option><option value="gest-tentando" ${sel('gest','gest-tentando')}>Tentando engravidar</option></select></div>
+    </div>
+    <div class="sub" style="margin-top:10px">Observações</div>
+    <div class="field"><textarea id="c-obs" style="min-height:80px">${inp('obs')}</textarea></div>
+  </div></div>`;
+}
+
+function addMedRow(){
+  const tb=document.getElementById('med-tbody'); const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input style="width:100%;border:1px solid #ddd;border-radius:3px;padding:4px" placeholder="Nome"></td>
+    <td><select style="border:1px solid #ddd;border-radius:3px;padding:4px"><option>--</option><option value="medicamento">Medicamento</option><option value="suplemento">Suplemento</option><option value="fitoterapico">Fitoterápico</option></select></td>
+    <td><input style="width:90px;border:1px solid #ddd;border-radius:3px;padding:4px"></td>
+    <td><input style="width:90px;border:1px solid #ddd;border-radius:3px;padding:4px"></td>
+    <td><input style="width:70px;border:1px solid #ddd;border-radius:3px;padding:4px"></td>
+    <td><button onclick="this.closest('tr').remove()" style="background:#fee;border:none;cursor:pointer;color:#a33;padding:3px 8px;border-radius:3px">✕</button></td>`;
+  tb.appendChild(tr);
+}
+function switchTab(el,tid){
+  el.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'));
+  document.getElementById(tid).classList.add('active');
+}
+function collectConsult(){
+  const gc=cls=>Array.from(document.querySelectorAll(`.${cls}:checked`)).map(e=>e.value);
+  const gr=n=>{ const r=document.querySelector(`input[name="${n}"]:checked`); return r?r.value:''; };
+  const gv=id=>{ const e=document.getElementById(id); return e?e.value:''; };
+  const gf=id=>{ const v=parseFloat(gv(id)); return isNaN(v)?null:v; };
+  const meds=Array.from(document.querySelectorAll('#med-tbody tr')).map(tr=>{
+    const c=tr.querySelectorAll('input,select');
+    return {nome:c[0]?.value||'',tipo:c[1]?.value||'',dose:c[2]?.value||'',freq:c[3]?.value||'',tempo:c[4]?.value||''};
+  }).filter(m=>m.nome.trim());
+  return {queixa:gv('c-queixa'),obj:gc('c-obj'),cir:gc('c-cir'),cond:gc('c-cond'),fam:gc('c-fam'),
+    meds,sint:gc('c-sint'),hab:gc('c-hab'),
+    af:gr('c-af'),fumo:gv('c-fumo'),alcool:gv('c-alcool'),sono:gv('c-sono'),estresse:gv('c-estresse'),
+    ciclo:gv('c-ciclo'),aco:gv('c-aco'),gest:gv('c-gest'),obs:gv('c-obs'),
+    peso:gf('c-peso'),altura:gf('c-altura'),ca:gf('c-ca'),cq:gf('c-cq'),pgc:gf('c-pgc'),cp:gf('c-cp'),
+    glicemia:gf('c-glicemia'),insulina:gf('c-insulina'),hba1c:gf('c-hba1c'),ac_urico:gf('c-ac_urico'),
+    ct:gf('c-ct'),ldl:gf('c-ldl'),hdl:gf('c-hdl'),tg:gf('c-tg'),
+    tsh:gf('c-tsh'),t4l:gf('c-t4l'),t3l:gf('c-t3l'),
+    vitd:gf('c-vitd'),b12:gf('c-b12'),ferritina:gf('c-ferritina'),mgv:gf('c-mgv'),
+    zinco:gf('c-zinco'),folato:gf('c-folato'),pcr:gf('c-pcr'),homocis:gf('c-homocis'),
+    tfg:gf('c-tfg'),hemoglobina:gf('c-hemoglobina')};
+}
+function saveConsult(pid,date){
+  const db=loadDB(); const prev=db.patients[pid].consultations[date]||{};
+  db.patients[pid].consultations[date]={...prev,...collectConsult()}; saveDB(db);
+  const btn=document.querySelector('.btn-grn'); if(btn){ btn.textContent='✓ Salvo!'; setTimeout(()=>btn.textContent='💾 Salvar',1500); }
+}
+function saveAndReport(pid,date){
+  const db=loadDB(); const prev=db.patients[pid].consultations[date]||{};
+  db.patients[pid].consultations[date]={...prev,...collectConsult()}; saveDB(db);
+  showScreen('report',pid);
+}
+
+// ═══════════════════════════════════════════
+// RELATÓRIO
+// ═══════════════════════════════════════════
+function renderReport(pid){
+  const p=getPatient(pid); if(!p) return '<div class="empty">Paciente não encontrado.</div>';
+  const cons=Object.entries(p.consultations||{}).sort((a,b)=>a[0].localeCompare(b[0]));
+  const lt=cons[cons.length-1]?.[1]||{};
+  const imc=lt.peso&&lt.altura?+(lt.peso/(lt.altura**2)).toFixed(1):null;
+  const homa=lt.glicemia&&lt.insulina?+((lt.glicemia*lt.insulina)/405).toFixed(2):null;
+  const rcq=lt.ca&&lt.cq?+(lt.ca/lt.cq).toFixed(2):null;
+  const rce=lt.ca&&lt.altura?+(lt.ca/(lt.altura*100)).toFixed(2):null;
+  const tgHdl=lt.tg&&lt.hdl?+(lt.tg/lt.hdl).toFixed(1):null;
+  const medStr=(lt.meds||[]).map(m=>(m.nome||'').toLowerCase()).join(' ');
+  const ints=INTER_DB.filter(i=>i.keys.some(k=>medStr.includes(k)));
+  const sints=lt.sint||[];
+  const defMap={}; sints.forEach(s=>{ (SINT_DEF[s]||[]).forEach(d=>{ defMap[d]=(defMap[d]||0)+1; }); });
+  const defs=Object.entries(defMap).sort((a,b)=>b[1]-a[1]);
+  const conds=lt.cond||[];
+  const weights=cons.filter(([,c])=>c.peso).map(([d,c])=>({d,w:c.peso}));
+  // Red flags
+  const rf=[];
+  if(sints.includes('sint-sangue_fezes')) rf.push({m:'Sangue nas fezes relatado',e:'Gastroenterologia',u:'URGENTE'});
+  if(sints.includes('sint-ictericia')) rf.push({m:'Icterícia (pele/olhos amarelados)',e:'Hepatologia',u:'URGENTE'});
+  if(sints.includes('sint-dor_peito')&&(sints.includes('sint-falta_ar')||sints.includes('sint-palpitacao'))) rf.push({m:'Dor no peito + dispneia/palpitações',e:'Cardiologia',u:'URGENTE'});
+  if(lt.pcr>5) rf.push({m:`PCR elevada: ${lt.pcr} mg/L`,e:'Médico assistente',u:'Avaliar'});
+  if(lt.tsh>10) rf.push({m:`TSH muito elevado: ${lt.tsh}`,e:'Endocrinologia',u:'Urgente'});
+  if(lt.tfg&&lt.tfg<30) rf.push({m:`TFG baixa: ${lt.tfg} mL/min`,e:'Nefrologia',u:'URGENTE'});
+  if(lt.hba1c>9) rf.push({m:`HbA1c: ${lt.hba1c}% — DM descompensado`,e:'Endocrinologia',u:'Urgente'});
+  if(conds.includes('cond-cancer')) rf.push({m:'Paciente oncológico — conduta especializada',e:'Oncologia',u:'Atenção'});
+  if(lt.gest==='gest-grav') rf.push({m:'Gestante — cuidados específicos',e:'Obstetra',u:'Atenção'});
+  // Priority exams by condition
+  const examPrio=[];
+  if(conds.includes('cond-dm')||conds.includes('cond-prediab')) examPrio.push('Glicemia · Insulina · HbA1c · HOMA-IR · Frutosamine');
+  if(conds.includes('cond-dislipi')) examPrio.push('CT · LDL · HDL · TG · TG/HDL · Apo B · PCR-us · Lp(a)');
+  if(conds.includes('cond-tireoide')) examPrio.push('TSH · T4L · T3L · Anti-TPO · Anti-Tg · Iodo urinário');
+  if(conds.includes('cond-anemia')) examPrio.push('Hemograma · Ferritina · VCM · CHCM · Reticulócitos · B12 · Folato');
+  if(conds.includes('cond-osteo')) examPrio.push('VitD · PTH · Ca sérico · Mg · Fosfatase alcalina · DXA');
+  if(conds.includes('cond-figado')) examPrio.push('TGO · TGP · GGT · FA · Bilirrubinas · Ecografia hepática');
+  if(conds.includes('cond-rim')) examPrio.push('Creatinina · TFG · Ureia · Ác. úrico · Proteína urinária 24h');
+  if(conds.includes('cond-sop')) examPrio.push('FSH · LH · Estradiol · Testosterona livre · SHBG · DHEA-S · Prolactina · Insulina');
+  if(conds.includes('cond-mental')) examPrio.push('VitD · B12 · Ferritina · Magnésio · Homocisteína · TSH');
+
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div><button class="btn btn-sec btn-sm" onclick="showScreen('patient','${pid}')">← Voltar</button>
+    <strong style="margin-left:10px">Relatório — ${p.name}</strong></div>
+    <button class="btn btn-pri btn-sm" onclick="window.print()">🖨 Imprimir</button>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="pat-avatar" style="width:54px;height:54px;font-size:18px">${initials(p.name)}</div>
+      <div>
+        <div style="font-size:18px;font-weight:700">${p.name}</div>
+        <div style="font-size:13px;color:#666">${calcAge(p.dob)} anos · ${p.sex==='F'?'Feminino':p.sex==='M'?'Masculino':p.sex||'--'} · ${cons.length} consulta(s)</div>
+        ${p.cpf?`<div style="font-size:12px;color:#888">CPF: ${p.cpf}</div>`:''}
+        ${(p.objectives||[]).length?`<div style="margin-top:6px">${p.objectives.map(o=>`<span class="tag tag-b">${o}</span>`).join('')}</div>`:''}
+      </div>
+    </div>
+    ${lt.queixa?`<div class="alert alert-info" style="margin-top:10px"><strong>Queixa:</strong> ${lt.queixa}</div>`:''}
+  </div>
+  ${rf.length?`<div class="section-hdr">🚩 Alertas Clínicos Prioritários</div><div class="card">${rf.map(f=>`<div class="alert alert-danger"><strong>${f.u}: ${f.m}</strong> — Encaminhar: ${f.e}</div>`).join('')}</div>`:''}
+  <div class="section-hdr">📊 Índices Clínicos</div>
+  <div class="card"><div class="metric-row">
+    ${imc?`<div class="metric"><div class="val">${imc}</div><div class="lbl">IMC</div><div class="sta ${imc<18.5?'s-danger':imc<25?'s-ok':imc<30?'s-warn':'s-danger'}">${imc<18.5?'Baixo':imc<25?'Eutrofia':imc<30?'Sobrepeso':'Obesidade'}</div></div>`:''}
+    ${homa?`<div class="metric"><div class="val">${homa}</div><div class="lbl">HOMA-IR</div><div class="sta ${homa<2.5?'s-ok':homa<3.5?'s-warn':'s-danger'}">${homa<2.5?'Normal':homa<3.5?'RI possível':'RI'}</div></div>`:''}
+    ${rcq?`<div class="metric"><div class="val">${rcq}</div><div class="lbl">RCQ</div><div class="sta ${(p.sex==='F'?rcq>0.85:rcq>0.9)?'s-danger':'s-ok'}">${(p.sex==='F'?rcq>0.85:rcq>0.9)?'Risco':'OK'}</div></div>`:''}
+    ${rce?`<div class="metric"><div class="val">${rce}</div><div class="lbl">RCE</div><div class="sta ${rce>=0.5?'s-danger':'s-ok'}">${rce>=0.5?'Risco CV':'OK'}</div></div>`:''}
+    ${tgHdl?`<div class="metric"><div class="val">${tgHdl}</div><div class="lbl">TG/HDL</div><div class="sta ${tgHdl>3?'s-danger':tgHdl>2?'s-warn':'s-ok'}">${tgHdl>3?'RI possível':tgHdl>2?'Limítrofe':'OK'}</div></div>`:''}
+    ${lt.vitd?`<div class="metric"><div class="val">${lt.vitd}</div><div class="lbl">VitD ng/mL</div><div class="sta ${lt.vitd<20?'s-danger':lt.vitd<30?'s-warn':'s-ok'}">${lt.vitd<20?'Defic.':lt.vitd<30?'Insuf.':'OK'}</div></div>`:''}
+    ${lt.b12?`<div class="metric"><div class="val">${lt.b12}</div><div class="lbl">B12 pg/mL</div><div class="sta ${lt.b12<200?'s-danger':lt.b12<400?'s-warn':'s-ok'}">${lt.b12<200?'Defic.':lt.b12<400?'Limít.':'OK'}</div></div>`:''}
+    ${lt.ferritina?`<div class="metric"><div class="val">${lt.ferritina}</div><div class="lbl">Ferritina</div><div class="sta ${lt.ferritina<(p.sex==='F'?13:30)?'s-danger':lt.ferritina<40?'s-warn':'s-ok'}">${lt.ferritina<(p.sex==='F'?13:30)?'Baixa':lt.ferritina<40?'Limít.':'OK'}</div></div>`:''}
+    ${lt.tsh?`<div class="metric"><div class="val">${lt.tsh}</div><div class="lbl">TSH</div><div class="sta ${lt.tsh>4||lt.tsh<0.4?'s-danger':'s-ok'}">${lt.tsh>4?'Hipotir.':lt.tsh<0.4?'Hipertir.':'Normal'}</div></div>`:''}
+    ${lt.pcr?`<div class="metric"><div class="val">${lt.pcr}</div><div class="lbl">PCR-us</div><div class="sta ${lt.pcr>3?'s-danger':lt.pcr>1?'s-warn':'s-ok'}">${lt.pcr>3?'Elevada':lt.pcr>1?'Limít.':'OK'}</div></div>`:''}
+    ${lt.homocis?`<div class="metric"><div class="val">${lt.homocis}</div><div class="lbl">Homocist.</div><div class="sta ${lt.homocis>15?'s-danger':lt.homocis>10?'s-warn':'s-ok'}">${lt.homocis>15?'Alta':lt.homocis>10?'Limít.':'OK'}</div></div>`:''}
+  </div></div>
+  ${ints.length?`<div class="section-hdr">⚠️ Interações Fármaco-Nutriente</div><div class="card">${ints.map(i=>`<div class="alert ${i.urg==='muito_alta'?'alert-danger':'alert-warn'}"><strong>${i.urg==='muito_alta'?'🚫':'⚠'} ${i.keys[0]}</strong> → ${i.dep.join(', ')}<br><em style="font-size:12px">${i.mec}</em><br><strong>Conduta:</strong> ${i.cond}</div>`).join('')}</div>`:''}
+  ${defs.length?`<div class="section-hdr">🔬 Possíveis Deficiências (por sintomas)</div><div class="card">
+    <p style="font-size:12px;color:#666;margin-bottom:10px">Confirmar com exames laboratoriais.</p>
+    <table><thead><tr><th>Nutriente suspeito</th><th>Sintomas relacionados</th><th>Prioridade</th></tr></thead><tbody>
+    ${defs.map(([def,cnt])=>`<tr><td><strong>${def}</strong></td>
+      <td style="font-size:12px;color:#666">${sints.filter(s=>(SINT_DEF[s]||[]).includes(def)).map(s=>SINT_LABELS[s]||s).join(', ')}</td>
+      <td><span class="tag ${cnt>=3?'tag-r':cnt>=2?'tag-o':'tag-b'}">${cnt>=3?'Alta':cnt>=2?'Média':'Baixa'}</span></td></tr>`).join('')}
+    </tbody></table></div>`:''}
+  ${examPrio.length?`<div class="section-hdr">🧪 Exames Prioritários por Condição</div><div class="card">${examPrio.map(e=>`<div class="alert alert-info">${e}</div>`).join('')}</div>`:''}
+  ${conds.length?`<div class="section-hdr">🏥 Condições Clínicas</div><div class="card">${conds.map(c=>`<span class="tag tag-b">${COND_LABELS[c]||c}</span>`).join(' ')}</div>`:''}
+  ${weights.length>1?`<div class="section-hdr">⚖️ Evolução do Peso</div><div class="card">
+    <table><thead><tr><th>Data</th><th>Peso</th><th>Variação</th></tr></thead><tbody>
+    ${weights.map((w,i)=>`<tr><td>${fmtDate(w.d)}</td><td><strong>${w.w} kg</strong></td>
+      <td>${i>0?`<span style="color:${w.w<weights[i-1].w?'#1A5C38':'#A32D2D'}">${w.w<weights[i-1].w?'▼':'▲'} ${Math.abs(w.w-weights[i-1].w).toFixed(1)} kg</span>`:'-'}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="alert ${weights[weights.length-1].w<=weights[0].w?'alert-ok':'alert-warn'}" style="margin-top:8px">
+      Variação total: <strong>${(weights[weights.length-1].w-weights[0].w).toFixed(1)} kg</strong> (${fmtDate(weights[0].d)} → ${fmtDate(weights[weights.length-1].d)})
+    </div></div>`:''}
+  <div class="section-hdr">📅 Histórico de Consultas</div><div class="card">
+    ${cons.map(([date,c])=>`<div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #eee">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="color:#1B3A6B">${fmtDate(date)}</strong>
+        <button class="btn btn-sec btn-sm" onclick="showScreen('consult','${pid}','${date}')">Editar</button>
+      </div>
+      ${c._fromForm?`<span class="tag tag-g" style="font-size:10px">Via formulário</span> `:''}
+      ${c.queixa?`<div style="font-size:13px;margin-top:4px">${c.queixa}</div>`:''}
+      ${c.peso?`<div style="font-size:12px;color:#666;margin-top:4px">Peso: ${c.peso}kg${c.altura?' · IMC: '+(c.peso/(c.altura**2)).toFixed(1):''}</div>`:''}
+      ${c.obs?`<div style="font-size:12px;background:#f8fafc;padding:6px;border-radius:4px;margin-top:4px">${c.obs}</div>`:''}
+    </div>`).join('')}
+  </div>
+  <div style="font-size:11px;color:#aaa;text-align:center;margin-top:16px">
+    Gerado em ${new Date().toLocaleString('pt-BR')} · NutriClinic Pro · Uso exclusivo do nutricionista · LGPD
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+// CONFIGURAÇÕES
+// ═══════════════════════════════════════════
+function renderSettings(){
+  const s=loadDB().settings||{};
+  return `
+  <div class="card">
+    <h3>⚙ Configurações do Consultório</h3>
+    <div class="sub">Seu WhatsApp (para receber anamneses)</div>
+    <div class="field" style="margin-bottom:16px">
+      <label>Número com DDI+DDD (sem espaços, apenas números)</label>
+      <input type="tel" id="cfg-wpp" value="${s.wpp||''}" placeholder="5511999999999">
+      <span style="font-size:12px;color:#888">Ex: 5511987654321 (Brasil = 55 + DDD + número)</span>
+    </div>
+    <div class="sub">URL do formulário (após hospedar no GitHub Pages)</div>
+    <div class="field" style="margin-bottom:16px">
+      <input type="url" id="cfg-url" value="${s.formUrl||''}" placeholder="https://seuusuario.github.io/nutri/patient_form.html">
+    </div>
+    <div id="cfg-preview"></div>
+    <button class="btn btn-grn" onclick="saveSettings()">💾 Salvar</button>
+  </div>
+  <div class="card">
+    <h3>📖 Como hospedar no GitHub Pages (gratuito, 5 minutos)</h3>
+    <ol style="font-size:13px;line-height:2.2;padding-left:20px;color:#333">
+      <li>Acesse <strong>github.com</strong> → crie conta grátis (ou entre)</li>
+      <li>Clique em <strong>"New repository"</strong> → nome: <code>nutri</code> → marque <em>Public</em> → <strong>Create repository</strong></li>
+      <li>Clique em <strong>"uploading an existing file"</strong></li>
+      <li>Arraste os dois arquivos: <code>nutri_clinic.html</code> e <code>patient_form.html</code></li>
+      <li>Renomeie <code>nutri_clinic.html</code> para <code>index.html</code> antes de subir (ou faça depois)</li>
+      <li>Clique em <strong>"Commit changes"</strong></li>
+      <li>Vá em <strong>Settings → Pages</strong> → Source: <em>Deploy from a branch</em> → Branch: <code>main</code> → <strong>Save</strong></li>
+      <li>Aguarde ~2 min. O formulário estará em:<br><code>https://[seu-usuario].github.io/nutri/patient_form.html</code></li>
+      <li>Cole essa URL aqui acima com seu número do WhatsApp e salve</li>
+      <li>O link final para os pacientes será gerado automaticamente</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>🗑 Gerenciar Dados</h3>
+    <button class="btn btn-red btn-sm" onclick="if(confirm('APAGAR TODOS os pacientes e dados? Ação irreversível.')){localStorage.removeItem('${DB_KEY}');showScreen('home');}">Apagar todos os dados</button>
+  </div>`;
+}
+function saveSettings(){
+  const db=loadDB(); if(!db.settings) db.settings={};
+  const wpp=document.getElementById('cfg-wpp').value.replace(/\D/g,'');
+  const url=document.getElementById('cfg-url').value.trim();
+  db.settings.wpp=wpp; db.settings.formUrl=url;
+  if(url&&wpp){
+    const full=url+(url.includes('?')?'&':'?')+'wpp='+wpp;
+    db.settings.fullLink=full;
+    document.getElementById('cfg-preview').innerHTML=`<div class="alert alert-ok"><strong>✓ Link para enviar ao paciente:</strong><br>
+      <span style="font-family:monospace;font-size:12px;word-break:break-all">${full}</span><br>
+      <button class="btn btn-sec btn-sm" style="margin-top:6px" onclick="navigator.clipboard.writeText('${full}').then(()=>alert('Copiado!'))">📋 Copiar</button></div>`;
+  } else if(url){
+    db.settings.fullLink='';
+    document.getElementById('cfg-preview').innerHTML=`<div class="alert alert-warn">Adicione seu WhatsApp para gerar o link completo.</div>`;
+  }
+  saveDB(db); setTimeout(()=>alert('Configurações salvas!'),100);
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+showScreen('home');
+</script>
+</body>
+</html>
