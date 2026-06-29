@@ -176,6 +176,9 @@ const SINT_DEF={
   "sint-humor":["Vitamina D","Magnésio","Ômega-3","Vitamina B12","Zinco"],
 };
 
+// LZString (MIT)
+var LZString=function(){var f=String.fromCharCode,keyStrBase64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",baseReverseDic={};function getBaseValue(a,b){if(!baseReverseDic[a]){baseReverseDic[a]={};for(var i=0;i<a.length;i++)baseReverseDic[a][a.charAt(i)]=i}return baseReverseDic[a][b]}var o={compressToBase64:function(e){if(e==null)return"";var r=o._compress(e,6,function(a){return keyStrBase64.charAt(a)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(e){if(e==null)return"";if(e=="")return null;return o._decompress(e.length,32,function(i){return getBaseValue(keyStrBase64,e.charAt(i))})},_compress:function(u,b,gc){if(u==null)return"";var i,v,cd={},cdc={},c="",wc="",w="",ei=2,ds=3,nb=2,data=[],dv=0,dp=0,ii;for(ii=0;ii<u.length;ii+=1){c=u.charAt(ii);if(!Object.prototype.hasOwnProperty.call(cd,c)){cd[c]=ds++;cdc[c]=true}wc=w+c;if(Object.prototype.hasOwnProperty.call(cd,wc)){w=wc}else{if(Object.prototype.hasOwnProperty.call(cdc,w)){if(w.charCodeAt(0)<256){for(i=0;i<nb;i++){dv=(dv<<1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++}v=w.charCodeAt(0);for(i=0;i<8;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}else{v=1;for(i=0;i<nb;i++){dv=(dv<<1)|v;if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=0}v=w.charCodeAt(0);for(i=0;i<16;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}ei--;if(ei==0){ei=Math.pow(2,nb);nb++}delete cdc[w]}else{v=cd[w];for(i=0;i<nb;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}ei--;if(ei==0){ei=Math.pow(2,nb);nb++}cd[wc]=ds++;w=String(c)}}if(w!==""){if(Object.prototype.hasOwnProperty.call(cdc,w)){if(w.charCodeAt(0)<256){for(i=0;i<nb;i++){dv=(dv<<1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++}v=w.charCodeAt(0);for(i=0;i<8;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}else{v=1;for(i=0;i<nb;i++){dv=(dv<<1)|v;if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=0}v=w.charCodeAt(0);for(i=0;i<16;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}ei--;if(ei==0){ei=Math.pow(2,nb);nb++}delete cdc[w]}else{v=cd[w];for(i=0;i<nb;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}ei--;if(ei==0){ei=Math.pow(2,nb);nb++}}for(i=0;i<nb;i++){dv=(dv<<1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++}while(true){dv=(dv<<1);if(dp==b-1){data.push(gc(dv));break}else dp++}return data.join("")},_decompress:function(l,rv,gnv){var d=[],n,ei=4,ds=4,nb=3,e="",r=[],i,w,bits,resb,mp,pw,c,data={val:gnv(0),position:rv,index:1};for(i=0;i<3;i+=1)d[i]=i;bits=0;mp=Math.pow(2,2);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}switch(n=bits){case 0:bits=0;mp=Math.pow(2,8);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}c=f(bits);break;case 1:bits=0;mp=Math.pow(2,16);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}c=f(bits);break;case 2:return""}w=c;d[3]=c;r.push(c);while(true){if(data.index>l)return"";bits=0;mp=Math.pow(2,nb);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}switch(c=bits){case 0:bits=0;mp=Math.pow(2,8);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}d[ds++]=f(bits);c=ds-1;ei--;break;case 1:bits=0;mp=Math.pow(2,16);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}d[ds++]=f(bits);c=ds-1;ei--;break;case 2:return r.join("")}if(ei==0){ei=Math.pow(2,nb);nb++}if(d[c])e=d[c];else{if(c===ds)e=w+w.charAt(0);else return null}r.push(e);d[ds++]=w+e.charAt(0);ei--;if(ei==0){ei=Math.pow(2,nb);nb++}w=e}}};return o}();
+
 // ═══════════════════════════════════════════
 // STORAGE
 // ═══════════════════════════════════════════
@@ -279,9 +282,14 @@ function closeModal(){ document.getElementById('import-modal')?.remove(); }
 function importFromCode(){
   const raw=(document.getElementById('import-code').value||'').trim();
   const err=document.getElementById('import-error');
-  if(!raw.startsWith('NFC:')){ err.textContent='Código inválido — deve começar com "NFC:"'; return; }
+  if(!raw.startsWith('NFC:')&&!raw.startsWith('NFC2:')){ err.textContent='Código inválido — deve começar com "NFC:"'; return; }
   try{
-    const json=decodeURIComponent(escape(atob(raw.slice(4))));
+    let json;
+    if(raw.startsWith('NFC2:')){
+      json=LZString.decompressFromBase64(raw.slice(5));
+    } else {
+      json=decodeURIComponent(escape(atob(raw.slice(4))));
+    }
     const d=JSON.parse(json);
     if(!d.nm){ err.textContent='Código incompleto — nome não encontrado.'; return; }
     const db=loadDB();
