@@ -7,109 +7,89 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{font-size:16px}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f0f5f0;color:#222;min-height:100vh;padding-bottom:40px}
-
-/* ── Header ── */
-.hdr{background:#1A5C38;color:#fff;padding:16px 20px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.hdr h1{font-size:17px;font-weight:700}
-.hdr p{font-size:12px;color:#a8d5b5;margin-top:2px}
-
-/* ── Progress ── */
-.progress-wrap{background:#145a2e;padding:10px 20px 12px}
-.progress-label{display:flex;justify-content:space-between;font-size:12px;color:#a8d5b5;margin-bottom:6px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#222;min-height:100vh;padding-bottom:40px}
+.hdr{background:#1B3A6B;color:#fff;padding:14px 20px 10px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hdr-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:7px}
+.hdr-brand svg{flex-shrink:0}
+.hdr-name{font-size:20px;font-weight:800;letter-spacing:.3px;line-height:1.1}
+.hdr-crn{font-size:10px;color:#9ab8d8;letter-spacing:1.8px;text-transform:uppercase;margin-top:2px}
+.hdr-divider{border:none;border-top:1px solid rgba(255,255,255,.18);margin:7px 0 6px}
+.hdr-sub{font-size:11px;color:#9ab8d8;letter-spacing:.3px}
+.progress-wrap{background:#152f5c;padding:10px 20px 12px}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:#9ab8d8;margin-bottom:6px}
 .progress-bar-outer{height:6px;background:rgba(255,255,255,.2);border-radius:3px}
 .progress-bar-inner{height:6px;background:#fff;border-radius:3px;transition:.3s}
-
-/* ── Container ── */
 .container{max-width:540px;margin:0 auto;padding:0 16px}
-
-/* ── Steps ── */
 .step{display:none;padding-top:20px}
 .step.active{display:block}
-
-/* ── Section header ── */
-.step-title{font-size:20px;font-weight:700;color:#1A5C38;margin-bottom:4px}
+.step-title{font-size:20px;font-weight:700;color:#1B3A6B;margin-bottom:4px}
 .step-sub{font-size:14px;color:#666;margin-bottom:20px;line-height:1.5}
-
-/* ── Cards ── */
 .card{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.card-title{font-size:13px;font-weight:700;color:#1A5C38;text-transform:uppercase;letter-spacing:.4px;margin-bottom:12px}
-
-/* ── Fields ── */
+.card-title{font-size:13px;font-weight:700;color:#1B3A6B;text-transform:uppercase;letter-spacing:.4px;margin-bottom:12px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:14px;font-weight:600;color:#333;margin-bottom:6px}
-.field .hint{font-size:12px;color:#888;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1.5px solid #d5e0d5;border-radius:8px;font-size:15px;font-family:inherit;background:#fafffe;color:#222;-webkit-appearance:none;appearance:none}
-.field input:focus,.field select,.field textarea:focus{outline:none;border-color:#1A5C38;background:#fff}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1.5px solid #c5d5e8;border-radius:8px;font-size:15px;font-family:inherit;background:#f8faff;color:#222;-webkit-appearance:none;appearance:none}
+.field input:focus,.field textarea:focus{outline:none;border-color:#1B3A6B;background:#fff}
 .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%23666'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
 .field textarea{resize:vertical;min-height:80px}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
-/* ── Checkboxes grid ── */
 .chk-list{display:flex;flex-direction:column;gap:2px}
-.chk-item{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;transition:.1s;border:1.5px solid transparent}
-.chk-item:active{background:#f0f7f0}
-.chk-item.selected{background:#e8f5ec;border-color:#1A5C38}
-.chk-item input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:#1A5C38;cursor:pointer;margin-top:1px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;transition:.1s;border:1.5px solid transparent;user-select:none}
+.chk-item:active{background:#f0f4fa}
+.chk-item.selected{background:#e8eef8;border-color:#1B3A6B}
+.chk-item input[type=checkbox]{width:20px;height:20px;min-width:20px;flex-shrink:0;accent-color:#1B3A6B;cursor:pointer;margin-top:1px;pointer-events:none}
 .chk-item span{font-size:15px;line-height:1.4;color:#333}
-.chk-item .sub{font-size:12px;color:#888;display:block;margin-top:2px}
-
-/* ── Radio options ── */
 .radio-list{display:flex;flex-direction:column;gap:6px}
-.radio-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:8px;border:1.5px solid #d5e0d5;cursor:pointer;background:#fafffe;transition:.1s}
-.radio-item.selected{background:#e8f5ec;border-color:#1A5C38}
-.radio-item input[type=radio]{width:20px;height:20px;accent-color:#1A5C38;flex-shrink:0}
+.radio-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:8px;border:1.5px solid #c5d5e8;cursor:pointer;background:#f8faff;transition:.1s;user-select:none}
+.radio-item.selected{background:#e8eef8;border-color:#1B3A6B}
+.radio-item input[type=radio]{width:20px;height:20px;min-width:20px;accent-color:#1B3A6B;flex-shrink:0;pointer-events:none}
 .radio-item span{font-size:15px;color:#333}
-
-/* ── Medication rows ── */
-.med-row{background:#f8fdf8;border:1px solid #d5e0d5;border-radius:8px;padding:12px;margin-bottom:8px;position:relative}
-.med-row .med-name{font-weight:600;font-size:14px;margin-bottom:6px;color:#1A5C38}
+.med-row{background:#f5f8ff;border:1px solid #c5d5e8;border-radius:8px;padding:12px;margin-bottom:8px;position:relative}
 .med-row-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .med-del{position:absolute;top:10px;right:10px;background:#fee;border:none;border-radius:6px;padding:4px 8px;color:#a33;font-size:12px;cursor:pointer}
-
-/* ── Scale ── */
 .scale-wrap{display:flex;gap:4px;justify-content:space-between}
-.scale-btn{flex:1;padding:10px 4px;border:1.5px solid #d5e0d5;border-radius:6px;background:#fafffe;text-align:center;font-size:14px;font-weight:700;cursor:pointer;color:#555;transition:.1s}
-.scale-btn.sel{background:#1A5C38;border-color:#1A5C38;color:#fff}
+.scale-btn{flex:1;padding:10px 4px;border:1.5px solid #c5d5e8;border-radius:6px;background:#f8faff;text-align:center;font-size:14px;font-weight:700;cursor:pointer;color:#555;transition:.1s}
+.scale-btn.sel{background:#1B3A6B;border-color:#1B3A6B;color:#fff}
 .scale-labels{display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:4px;padding:0 2px}
-
-/* ── Buttons ── */
 .btn-row{display:flex;gap:10px;margin-top:20px}
 .btn{padding:15px 24px;border-radius:10px;cursor:pointer;font-size:16px;font-weight:700;border:none;width:100%;transition:.15s;font-family:inherit}
-.btn-next{background:#1A5C38;color:#fff}
-.btn-next:active{background:#145a2e}
-.btn-back{background:#e8f0e8;color:#1A5C38;max-width:100px}
-.btn-back:active{background:#d5e5d5}
+.btn-next{background:#1B3A6B;color:#fff}
+.btn-next:active{background:#152f5c}
+.btn-back{background:#dde6f5;color:#1B3A6B;max-width:100px}
+.btn-back:active{background:#c8d8ee}
 .btn-wpp{background:#25D366;color:#fff;font-size:15px}
-.btn-wpp:active{background:#1da851}
 .btn-copy{background:#1B3A6B;color:#fff;font-size:15px}
-.btn-copy:active{background:#142c52}
-
-/* ── Result screen ── */
 .result-icon{font-size:64px;text-align:center;margin:20px 0 10px}
-.result-title{font-size:22px;font-weight:700;color:#1A5C38;text-align:center;margin-bottom:8px}
+.result-title{font-size:22px;font-weight:700;color:#1B3A6B;text-align:center;margin-bottom:8px}
 .result-sub{font-size:14px;color:#666;text-align:center;margin-bottom:20px;line-height:1.6}
 .code-box{background:#1B3A6B;color:#fff;border-radius:10px;padding:14px 16px;font-family:monospace;font-size:12px;word-break:break-all;margin-bottom:14px;line-height:1.5;max-height:100px;overflow-y:auto}
-.copied-msg{text-align:center;font-size:13px;color:#1A5C38;font-weight:700;min-height:20px;margin:4px 0}
-
-/* ── Required mark ── */
+.copied-msg{text-align:center;font-size:13px;color:#1B3A6B;font-weight:700;min-height:20px;margin:4px 0}
 .req{color:#e53}
-
-/* ── Divider ── */
-.divider{border:none;border-top:1px solid #e8eee8;margin:16px 0}
-
-/* ── Alerts ── */
-.alert-info{background:#e8f0fb;border-left:4px solid #1B3A6B;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:#1B3A6B;margin-bottom:12px}
-
-/* ── Optional section trigger ── */
-.sec-toggle{padding:12px 14px;background:#f4faf5;border:1px dashed #9ec8a8;border-radius:8px;font-size:14px;color:#1A5C38;cursor:pointer;text-align:center;margin-top:4px}
+.divider{border:none;border-top:1px solid #dde6f5;margin:16px 0}
+.sec-toggle{padding:12px 14px;background:#eef2f9;border:1px dashed #7da8d4;border-radius:8px;font-size:14px;color:#1B3A6B;cursor:pointer;text-align:center;margin-top:4px;width:100%}
 </style>
 </head>
 <body>
 
 <div class="hdr">
-  <h1>🌿 Anamnese Nutricional</h1>
-  <p>Preencha com calma — leva cerca de 10 minutos</p>
+  <div class="hdr-brand">
+    <!-- Logo mark SVG (aproximação) -->
+    <svg width="38" height="38" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="19" cy="5"  r="3.2" fill="#5a9fd4"/>
+      <circle cx="30" cy="9"  r="4.8" fill="#4a8fc4"/>
+      <circle cx="33" cy="22" r="3.4" fill="#3a7fb4"/>
+      <circle cx="19" cy="33" r="2.6" fill="#6aafde"/>
+      <circle cx="6"  cy="25" r="4.0" fill="#4a8fc4"/>
+      <circle cx="5"  cy="13" r="2.4" fill="#7abfe8"/>
+      <rect x="14" y="14" width="10" height="10" rx="1.5" transform="rotate(45 19 19)" fill="white"/>
+    </svg>
+    <div>
+      <div class="hdr-name">Jorge Alves</div>
+      <div class="hdr-crn">Nutricionista &nbsp;·&nbsp; CRN 1 – 16760</div>
+    </div>
+  </div>
+  <hr class="hdr-divider">
+  <div class="hdr-sub">Ficha de Anamnese Nutricional &nbsp;·&nbsp; Preencha com calma (~10 min)</div>
 </div>
 <div class="progress-wrap">
   <div class="progress-label">
@@ -121,11 +101,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;ba
 
 <div class="container">
 
-<!-- ════════ STEP 1: DADOS PESSOAIS ════════ -->
+<!-- ════ STEP 1: DADOS PESSOAIS ════ -->
 <div class="step active" id="step-1">
   <div class="step-title">Suas informações</div>
   <div class="step-sub">Precisamos de alguns dados para o cadastro e para a nota fiscal.</div>
-
   <div class="card">
     <div class="field"><label>Nome completo <span class="req">*</span></label>
       <input type="text" id="s1-nome" placeholder="Seu nome completo" autocomplete="name"></div>
@@ -148,7 +127,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;ba
         <input type="email" id="s1-email" placeholder="Opcional" autocomplete="email"></div>
     </div>
   </div>
-
   <div class="card">
     <div class="card-title">Endereço (para nota fiscal)</div>
     <div class="field"><label>Rua / Avenida</label>
@@ -163,19 +141,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;ba
     </div>
     <div class="field-row">
       <div class="field"><label>Estado</label>
-        <select id="s1-uf">
-          <option value="">UF</option>
+        <select id="s1-uf"><option value="">UF</option>
           <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option>
           <option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option>
           <option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option>
           <option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
           <option>RS</option><option>RO</option><option>RR</option><option>SC</option><option selected>SP</option>
-          <option>SE</option><option>TO</option>
-        </select></div>
+          <option>SE</option><option>TO</option></select></div>
       <div class="field"><label>CEP</label><input type="tel" id="s1-cep" placeholder="00000-000" maxlength="9" inputmode="numeric"></div>
     </div>
   </div>
-
   <div class="card">
     <div class="field"><label>Como ficou sabendo do consultório?</label>
       <select id="s1-ref"><option value="">Selecione</option>
@@ -185,11 +160,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;ba
   <div class="btn-row"><button class="btn btn-next" onclick="nextStep(2)">Continuar →</button></div>
 </div>
 
-<!-- ════════ STEP 2: MOTIVO ════════ -->
+<!-- ════ STEP 2: MOTIVO ════ -->
 <div class="step" id="step-2">
   <div class="step-title">Por que você veio?</div>
   <div class="step-sub">Queremos entender o que te trouxe até aqui.</div>
-
   <div class="card">
     <div class="field"><label>Conte com suas palavras o que te motivou a buscar acompanhamento nutricional: <span class="req">*</span></label>
       <textarea id="s2-motivo" placeholder="Pode ser à vontade..."></textarea></div>
@@ -203,79 +177,91 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;ba
         <label class="radio-item" onclick="selRadio(this,'s2-nutri')"><input type="radio" name="s2-nutri" value="sim"><span>Sim, já fiz acompanhamento</span></label>
       </div></div>
   </div>
-
   <div class="card">
     <div class="card-title">Quais são seus principais objetivos? (pode marcar mais de um)</div>
-    <div class="chk-list" id="obj-list">
-      ${[["Emagrecer / perder gordura","obj-emagrecer"],["Ganhar massa muscular","obj-massa"],["Melhorar energia e disposição","obj-energia"],["Controlar colesterol, triglicerídeos ou açúcar no sangue","obj-metabolico"],["Tratar ou controlar uma doença","obj-doenca"],["Cuidar da saúde em geral","obj-geral"],["Melhorar a digestão","obj-digest"],["Saúde hormonal / fertilidade","obj-hormonal"],["Melhorar performance esportiva","obj-esporte"],["Envelhecer com mais saúde","obj-longe"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+    <div class="chk-list">
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="obj-emagrecer"><span>Emagrecer / perder gordura</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="obj-massa"><span>Ganhar massa muscular</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="obj-energia"><span>Melhorar energia e disposição</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="obj-metabolico"><span>Controlar colesterol, triglicerídeos ou açúcar no sangue</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="obj-doenca"><span>Tratar ou controlar uma doença</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="obj-geral"><span>Cuidar da saúde em geral</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="obj-digest"><span>Melhorar a digestão</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="obj-hormonal"><span>Saúde hormonal / fertilidade</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="obj-esporte"><span>Melhorar performance esportiva</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="obj-longe"><span>Envelhecer com mais saúde</span></label>
     </div>
   </div>
-  <div class="btn-row"><button class="btn btn-back btn-sm" onclick="prevStep(1)">← Voltar</button><button class="btn btn-next" onclick="nextStep(3)">Continuar →</button></div>
+  <div class="btn-row"><button class="btn btn-back" onclick="prevStep(1)">← Voltar</button><button class="btn btn-next" onclick="nextStep(3)">Continuar →</button></div>
 </div>
 
-<!-- ════════ STEP 3: SAÚDE ════════ -->
+<!-- ════ STEP 3: SAÚDE ════ -->
 <div class="step" id="step-3">
   <div class="step-title">Sua saúde</div>
   <div class="step-sub">Marque tudo que se aplica a você. Quanto mais informações, melhor o atendimento.</div>
-
   <div class="card">
     <div class="card-title">Você tem algum desses diagnósticos?</div>
     <div class="chk-list">
-      ${[
-        ["Diabetes","cond-dm"],
-        ["Pré-diabetes ou açúcar no sangue um pouco alto","cond-prediab"],
-        ["Colesterol e/ou triglicerídeos altos","cond-dislipi"],
-        ["Pressão alta","cond-has"],
-        ["Sobrepeso ou obesidade","cond-obes"],
-        ["Problema na tireoide (tireoide lenta ou acelerada)","cond-tireoide"],
-        ["Síndrome do ovário policístico (SOP)","cond-sop"],
-        ["Ácido úrico alto / Gota","cond-gota"],
-        ["Gordura no fígado","cond-figado"],
-        ["Refluxo ou gastrite","cond-refluxo"],
-        ["Intestino irritável","cond-sii"],
-        ["Doença inflamatória intestinal (Crohn, colite)","cond-dii"],
-        ["Doença celíaca ou sensibilidade ao glúten","cond-celiaca"],
-        ["Pedras na vesícula","cond-vesicula"],
-        ["Problema nos rins","cond-rim"],
-        ["Osteoporose / ossos fracos","cond-osteo"],
-        ["Anemia (sangue fraco)","cond-anemia"],
-        ["Pressão alta","cond-has"],
-        ["Problemas no coração","cond-coracao"],
-        ["Depressão, ansiedade ou estresse severo","cond-mental"],
-        ["Câncer ou tratamento oncológico","cond-cancer"],
-        ["Ronco intenso / para de respirar dormindo","cond-apneia"],
-        ["Nenhum diagnóstico formal","cond-nenhum"],
-      ].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-dm"><span>Diabetes</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-prediab"><span>Pré-diabetes ou açúcar no sangue um pouco alto</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-dislipi"><span>Colesterol e/ou triglicerídeos altos</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-has"><span>Pressão alta</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-obes"><span>Sobrepeso ou obesidade</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-tireoide"><span>Problema na tireoide (tireoide lenta ou acelerada)</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-sop"><span>Síndrome do ovário policístico (SOP)</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-gota"><span>Ácido úrico alto / Gota</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-figado"><span>Gordura no fígado</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-refluxo"><span>Refluxo ou gastrite</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-sii"><span>Intestino irritável</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-dii"><span>Doença inflamatória intestinal (Crohn, colite)</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-celiaca"><span>Doença celíaca ou sensibilidade ao glúten</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-vesicula"><span>Pedras na vesícula</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-rim"><span>Problema nos rins</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-osteo"><span>Osteoporose / ossos fracos</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-anemia"><span>Anemia (sangue fraco)</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-coracao"><span>Problemas no coração</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-mental"><span>Depressão, ansiedade ou estresse severo</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-cancer"><span>Câncer ou tratamento oncológico</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-apneia"><span>Ronco intenso / para de respirar dormindo</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cond-nenhum"><span>Nenhum diagnóstico formal</span></label>
     </div>
   </div>
-
   <div class="card">
     <div class="card-title">Histórico na família (pais, irmãos, avós)</div>
     <div class="chk-list">
-      ${[["Diabetes","fam-dm"],["Pressão alta","fam-has"],["Colesterol alto","fam-dislipi"],["Doenças do coração","fam-coracao"],["Câncer","fam-cancer"],["Osteoporose","fam-osteo"],["Obesidade","fam-obes"],["Doenças autoimunes","fam-autoimune"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fam-dm"><span>Diabetes</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fam-has"><span>Pressão alta</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fam-dislipi"><span>Colesterol alto</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fam-coracao"><span>Doenças do coração</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fam-cancer"><span>Câncer</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fam-osteo"><span>Osteoporose</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fam-obes"><span>Obesidade</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fam-autoimune"><span>Doenças autoimunes</span></label>
     </div>
   </div>
-
   <div class="card">
     <div class="card-title">Já fez alguma cirurgia?</div>
     <div class="chk-list">
-      ${[["Cirurgia de redução de estômago (bypass, sleeve)","cir-bariatrica"],["Retirada da vesícula","cir-vesicula"],["Operação no intestino","cir-intestino"],["Retirada da tireoide","cir-tireoide"],["Retirada do útero ou ovários","cir-utero"],["Outra cirurgia importante","cir-outra"],["Nunca fiz cirurgia","cir-nenhuma"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cir-bariatrica"><span>Cirurgia de redução de estômago (bypass, sleeve)</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cir-vesicula"><span>Retirada da vesícula</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cir-intestino"><span>Operação no intestino</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cir-tireoide"><span>Retirada da tireoide</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cir-utero"><span>Retirada do útero ou ovários</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cir-outra"><span>Outra cirurgia importante</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="cir-nenhuma"><span>Nunca fiz cirurgia</span></label>
     </div>
   </div>
-
   <div class="btn-row"><button class="btn btn-back" onclick="prevStep(2)">← Voltar</button><button class="btn btn-next" onclick="nextStep(4)">Continuar →</button></div>
 </div>
 
-<!-- ════════ STEP 4: MEDICAMENTOS ════════ -->
+<!-- ════ STEP 4: MEDICAMENTOS ════ -->
 <div class="step" id="step-4">
   <div class="step-title">Medicamentos e suplementos</div>
   <div class="step-sub">Liste <strong>tudo</strong> que você toma: remédios com receita, sem receita, vitaminas, suplementos, chás medicinais e fitoterápicos.</div>
-
-  <div class="card" id="med-card">
+  <div class="card">
     <div id="med-rows"></div>
     <button class="sec-toggle" onclick="addMed()">+ Adicionar produto</button>
   </div>
-
   <div class="card">
     <div class="field"><label>Tem alergia a algum alimento ou medicamento?</label>
       <textarea id="s4-alergia" placeholder="Ex: leite, amendoim, dipirona... (deixe em branco se não tiver)"></textarea></div>
@@ -285,117 +271,174 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;ba
         <label class="radio-item" onclick="selRadio(this,'s4-supl')"><input type="radio" name="s4-supl" value="sim"><span>Sim</span></label>
       </div></div>
   </div>
-
   <div class="btn-row"><button class="btn btn-back" onclick="prevStep(3)">← Voltar</button><button class="btn btn-next" onclick="nextStep(5)">Continuar →</button></div>
 </div>
 
-<!-- ════════ STEP 5: SINTOMAS ════════ -->
+<!-- ════ STEP 5: SINTOMAS ════ -->
 <div class="step" id="step-5">
   <div class="step-title">Como você está se sentindo?</div>
   <div class="step-sub">Marque tudo que você vem sentindo <strong>com frequência</strong> (não só raramente).</div>
-
   <div class="card">
     <div class="card-title">🔋 Energia e disposição</div>
     <div class="chk-list">
-      ${[["Cansaço o tempo todo, mesmo descansando bem","sint-fadiga"],["Fraqueza muscular, dificuldade de fazer esforço","sint-fraqueza"],["Sonolência excessiva durante o dia","sint-sonolencia"],["Perda de peso sem querer","sint-perda_peso"],["Engordando sem mudar a alimentação","sint-ganho_peso"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-fadiga"><span>Cansaço o tempo todo, mesmo descansando bem</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-fraqueza"><span>Fraqueza muscular, dificuldade de fazer esforço</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-sonolencia"><span>Sonolência excessiva durante o dia</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-perda_peso"><span>Perda de peso sem querer</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-ganho_peso"><span>Engordando sem mudar a alimentação</span></label>
     </div>
   </div>
-
   <div class="card">
     <div class="card-title">🫁 Coração e respiração</div>
     <div class="chk-list">
-      ${[["Coração acelerado ou batendo de forma irregular","sint-palpitacao"],["Falta de ar em atividades simples","sint-falta_ar"],["Dor ou aperto no peito","sint-dor_peito"],["Inchaço nas pernas ou pés","sint-inchaço"],["Pressão alta frequente","sint-pressao"],["Tontura ou desmaios","sint-tontura"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-palpitacao"><span>Coração acelerado ou batendo de forma irregular</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-falta_ar"><span>Falta de ar em atividades simples</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-dor_peito"><span>Dor ou aperto no peito</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-inchaço"><span>Inchaço nas pernas ou pés</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-tontura"><span>Tontura ou desmaios</span></label>
     </div>
   </div>
-
   <div class="card">
     <div class="card-title">🍽️ Digestão e barriga</div>
     <div class="chk-list">
-      ${[["Intestino preso (menos de 3x por semana)","sint-constipacao"],["Diarreia frequente","sint-diarreia"],["Muitos gases e estufamento","sint-gases"],["Dor ou cólica abdominal frequente","sint-dor_abdom"],["Azia ou queimação","sint-azia"],["Náusea frequente","sint-nausea"],["Fezes muito gordurosas ou com mau cheiro forte","sint-esteatorreia"],["Sangue nas fezes ou fezes escuras","sint-sangue_fezes"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-constipacao"><span>Intestino preso (menos de 3x por semana)</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-diarreia"><span>Diarreia frequente</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-gases"><span>Muitos gases e estufamento</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-dor_abdom"><span>Dor ou cólica abdominal frequente</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-azia"><span>Azia ou queimação</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-nausea"><span>Náusea frequente</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-esteatorreia"><span>Fezes muito gordurosas ou com mau cheiro forte</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-sangue_fezes"><span>Sangue nas fezes ou fezes escuras</span></label>
     </div>
   </div>
-
   <div class="card">
     <div class="card-title">🧠 Cabeça, humor e sono</div>
     <div class="chk-list">
-      ${[["Dificuldade de concentração, 'cabeça confusa'","sint-brain_fog"],["Perda de memória frequente","sint-memoria"],["Irritabilidade sem motivo","sint-irritab"],["Tristeza, desânimo ou ansiedade constante","sint-humor"],["Dificuldade para dormir ou sono ruim","sint-insonia"],["Enxaqueca ou dor de cabeça frequente","sint-enxaqueca"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-brain_fog"><span>Dificuldade de concentração, "cabeça confusa"</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-memoria"><span>Perda de memória frequente</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-irritab"><span>Irritabilidade sem motivo</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-humor"><span>Tristeza, desânimo ou ansiedade constante</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-insonia"><span>Dificuldade para dormir ou sono ruim</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-enxaqueca"><span>Enxaqueca ou dor de cabeça frequente</span></label>
     </div>
   </div>
-
   <div class="card">
     <div class="card-title">💆 Pele, cabelo e unhas</div>
     <div class="chk-list">
-      ${[["Queda de cabelo excessiva","sint-queda_cabelo"],["Cabelo fino ou quebradiço","sint-cabelo_fino"],["Unhas fracas, que quebram fácil","sint-unhas"],["Pele muito seca","sint-pele_seca"],["Acne ou espinhas","sint-acne"],["Feridas que demoram a cicatrizar","sint-cicatrizacao"],["Hematomas (roxos) que aparecem fácil","sint-hematomas"],["Pele ou olhos amarelados","sint-ictericia"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-queda_cabelo"><span>Queda de cabelo excessiva</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-cabelo_fino"><span>Cabelo fino ou quebradiço</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-unhas"><span>Unhas fracas, que quebram fácil</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-pele_seca"><span>Pele muito seca</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-acne"><span>Acne ou espinhas</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-cicatrizacao"><span>Feridas que demoram a cicatrizar</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-hematomas"><span>Hematomas (roxos) que aparecem fácil</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-ictericia"><span>Pele ou olhos amarelados</span></label>
     </div>
   </div>
-
   <div class="card">
     <div class="card-title">🦴 Ossos, músculos e articulações</div>
     <div class="chk-list">
-      ${[["Dores nos ossos frequentes","sint-dor_ossea"],["Cãibras frequentes","sint-caimbras"],["Dores musculares sem motivo aparente","sint-mialgia"],["Dificuldade para subir escadas ou levantar peso","sint-fraqueza_mmii"],["Dores nas articulações","sint-articulacao"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-dor_ossea"><span>Dores nos ossos frequentes</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-caimbras"><span>Cãibras frequentes</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-mialgia"><span>Dores musculares sem motivo aparente</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-fraqueza_mmii"><span>Dificuldade para subir escadas ou levantar peso</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-articulacao"><span>Dores nas articulações</span></label>
     </div>
   </div>
-
   <div class="card">
     <div class="card-title">👄 Boca e garganta</div>
     <div class="chk-list">
-      ${[["Feridas nos cantos da boca com frequência","sint-estomatite"],["Língua vermelha, lisa ou com ardência","sint-glossite"],["Aftas repetidas","sint-aftas"],["Gengiva que sangra fácil","sint-gengiva"],["Perda de paladar ou cheiro","sint-paladar"],["Sede excessiva","sint-sede"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-estomatite"><span>Feridas nos cantos da boca com frequência</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-glossite"><span>Língua vermelha, lisa ou com ardência</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-aftas"><span>Aftas repetidas</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-gengiva"><span>Gengiva que sangra fácil</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-paladar"><span>Perda de paladar ou cheiro</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-sede"><span>Sede excessiva</span></label>
     </div>
   </div>
-
   <div class="card">
     <div class="card-title">⚡ Neurológico e sensibilidade</div>
     <div class="chk-list">
-      ${[["Formigamento ou dormência nas mãos/pés","sint-formigamento"],["Tremores","sint-tremor"],["Visão embaçada","sint-visao"],["Urinando muito e com frequência","sint-poliuria"],["Espuma na urina","sint-espuma_urina"],["Sangramento pelo nariz","sint-epistaxe"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-formigamento"><span>Formigamento ou dormência nas mãos/pés</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-tremor"><span>Tremores</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-visao"><span>Visão embaçada</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-poliuria"><span>Urinando muito e com frequência</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-espuma_urina"><span>Espuma na urina</span></label>
+      <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="sint-epistaxe"><span>Sangramento pelo nariz</span></label>
     </div>
   </div>
-
   <div class="btn-row"><button class="btn btn-back" onclick="prevStep(4)">← Voltar</button><button class="btn btn-next" onclick="nextStep(6)">Continuar →</button></div>
 </div>
 
-<!-- ════════ STEP 6: ESTILO DE VIDA ════════ -->
+<!-- ════ STEP 6: ESTILO DE VIDA ════ -->
 <div class="step" id="step-6">
   <div class="step-title">Sua rotina</div>
   <div class="step-sub">Conte um pouco sobre seus hábitos do dia a dia.</div>
-
   <div class="card">
     <div class="field"><label>Quantas horas você dorme por noite?</label>
       <div class="radio-list">
-        ${[["Menos de 5h","sono-menos5"],["5 a 6h","sono-5a6"],["7 a 8h (ideal)","sono-7a8"],["Mais de 9h","sono-mais9"]].map(([l,v])=>`<label class="radio-item" onclick="selRadio(this,'s6-sono')"><input type="radio" name="s6-sono" value="${v}"><span>${l}</span></label>`).join('')}
+        <label class="radio-item" onclick="selRadio(this,'s6-sono')"><input type="radio" name="s6-sono" value="sono-menos5"><span>Menos de 5h</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-sono')"><input type="radio" name="s6-sono" value="sono-5a6"><span>5 a 6h</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-sono')"><input type="radio" name="s6-sono" value="sono-7a8"><span>7 a 8h (ideal)</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-sono')"><input type="radio" name="s6-sono" value="sono-mais9"><span>Mais de 9h</span></label>
       </div></div>
     <hr class="divider">
     <div class="field"><label>Você pratica atividade física?</label>
       <div class="radio-list">
-        ${[["Não pratico","af-sed"],["Pratico pouco (caminhada leve, às vezes)","af-leve"],["Pratico de forma moderada (3x/sem)","af-mod"],["Pratico bastante (5x/sem ou mais)","af-int"],["Sou atleta / alto rendimento","af-atleta"]].map(([l,v])=>`<label class="radio-item" onclick="selRadio(this,'s6-af')"><input type="radio" name="s6-af" value="${v}"><span>${l}</span></label>`).join('')}
+        <label class="radio-item" onclick="selRadio(this,'s6-af')"><input type="radio" name="s6-af" value="af-sed"><span>Não pratico</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-af')"><input type="radio" name="s6-af" value="af-leve"><span>Pratico pouco (caminhada leve, às vezes)</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-af')"><input type="radio" name="s6-af" value="af-mod"><span>Pratico de forma moderada (3x/sem)</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-af')"><input type="radio" name="s6-af" value="af-int"><span>Pratico bastante (5x/sem ou mais)</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-af')"><input type="radio" name="s6-af" value="af-atleta"><span>Sou atleta / alto rendimento</span></label>
       </div></div>
     <hr class="divider">
     <div class="field"><label>Fuma?</label>
       <div class="radio-list">
-        ${[["Não","fumo-nao"],["Já fumei, mas parei","fumo-ex"],["Sim, fumo atualmente","fumo-sim"]].map(([l,v])=>`<label class="radio-item" onclick="selRadio(this,'s6-fumo')"><input type="radio" name="s6-fumo" value="${v}"><span>${l}</span></label>`).join('')}
+        <label class="radio-item" onclick="selRadio(this,'s6-fumo')"><input type="radio" name="s6-fumo" value="fumo-nao"><span>Não</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-fumo')"><input type="radio" name="s6-fumo" value="fumo-ex"><span>Já fumei, mas parei</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-fumo')"><input type="radio" name="s6-fumo" value="fumo-sim"><span>Sim, fumo atualmente</span></label>
       </div></div>
     <hr class="divider">
     <div class="field"><label>Consome bebida alcoólica?</label>
       <div class="radio-list">
-        ${[["Nunca ou quase nunca","alc-nao"],["Eventualmente (festas, ocasiões especiais)","alc-leve"],["Fins de semana","alc-fds"],["Frequentemente (4+ vezes por semana)","alc-pesado"]].map(([l,v])=>`<label class="radio-item" onclick="selRadio(this,'s6-alc')"><input type="radio" name="s6-alc" value="${v}"><span>${l}</span></label>`).join('')}
+        <label class="radio-item" onclick="selRadio(this,'s6-alc')"><input type="radio" name="s6-alc" value="alc-nao"><span>Nunca ou quase nunca</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-alc')"><input type="radio" name="s6-alc" value="alc-leve"><span>Eventualmente (festas, ocasiões especiais)</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-alc')"><input type="radio" name="s6-alc" value="alc-fds"><span>Fins de semana</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-alc')"><input type="radio" name="s6-alc" value="alc-pesado"><span>Frequentemente (4+ vezes por semana)</span></label>
       </div></div>
     <hr class="divider">
     <div class="field"><label>Quantos copos de água você bebe por dia? (copos de 200ml)</label>
       <div class="radio-list">
-        ${[["Menos de 4 copos","agua-pouca"],["4 a 6 copos","agua-ok"],["7 a 9 copos","agua-boa"],["Mais de 10 copos","agua-muita"]].map(([l,v])=>`<label class="radio-item" onclick="selRadio(this,'s6-agua')"><input type="radio" name="s6-agua" value="${v}"><span>${l}</span></label>`).join('')}
+        <label class="radio-item" onclick="selRadio(this,'s6-agua')"><input type="radio" name="s6-agua" value="agua-pouca"><span>Menos de 4 copos</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-agua')"><input type="radio" name="s6-agua" value="agua-ok"><span>4 a 6 copos</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-agua')"><input type="radio" name="s6-agua" value="agua-boa"><span>7 a 9 copos</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s6-agua')"><input type="radio" name="s6-agua" value="agua-muita"><span>Mais de 10 copos</span></label>
       </div></div>
   </div>
-
   <div class="card">
     <div class="field"><label>Como você descreveria seu nível de estresse no dia a dia?</label>
-    <div class="scale-wrap" id="stress-scale">
-      ${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="scale-btn" onclick="selScale(this,'stress-scale',${n})" data-val="${n}">${n}</button>`).join('')}
-    </div>
-    <div class="scale-labels"><span>Sem estresse</span><span>Estresse extremo</span></div>
+      <div class="scale-wrap" id="stress-scale">
+        <button class="scale-btn" onclick="selScale(this,'stress-scale',1)" data-val="1">1</button>
+        <button class="scale-btn" onclick="selScale(this,'stress-scale',2)" data-val="2">2</button>
+        <button class="scale-btn" onclick="selScale(this,'stress-scale',3)" data-val="3">3</button>
+        <button class="scale-btn" onclick="selScale(this,'stress-scale',4)" data-val="4">4</button>
+        <button class="scale-btn" onclick="selScale(this,'stress-scale',5)" data-val="5">5</button>
+        <button class="scale-btn" onclick="selScale(this,'stress-scale',6)" data-val="6">6</button>
+        <button class="scale-btn" onclick="selScale(this,'stress-scale',7)" data-val="7">7</button>
+        <button class="scale-btn" onclick="selScale(this,'stress-scale',8)" data-val="8">8</button>
+        <button class="scale-btn" onclick="selScale(this,'stress-scale',9)" data-val="9">9</button>
+        <button class="scale-btn" onclick="selScale(this,'stress-scale',10)" data-val="10">10</button>
+      </div>
+      <div class="scale-labels"><span>Sem estresse</span><span>Estresse extremo</span></div>
     </div>
     <hr class="divider">
     <div class="field"><label>Como você descreveria sua alimentação atual?</label>
       <div class="chk-list">
-        ${[["Muito variada e equilibrada","dieta-boa"],["Razoável, mas com muita industrializado","dieta-media"],["Bastante irregular, pulo refeições","dieta-irregular"],["Muita fritura, fast food e açúcar","dieta-ruim"],["Sigo uma dieta específica (vegetariana, low carb, etc.)","dieta-especial"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
+        <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="dieta-boa"><span>Muito variada e equilibrada</span></label>
+        <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="dieta-media"><span>Razoável, mas com muita industrializado</span></label>
+        <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="dieta-irregular"><span>Bastante irregular, pulo refeições</span></label>
+        <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="dieta-ruim"><span>Muita fritura, fast food e açúcar</span></label>
+        <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="dieta-especial"><span>Sigo uma dieta específica (vegetariana, low carb, etc.)</span></label>
       </div></div>
     <hr class="divider">
     <div class="field"><label>Tem algum alimento que não consegue comer (aversão, cultura, religião)?</label>
@@ -403,123 +446,144 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;ba
     <div class="field"><label>Observações ou informações que queira adicionar:</label>
       <textarea id="s6-obs" placeholder="Qualquer informação que achar importante (opcional)"></textarea></div>
   </div>
-
   <div class="btn-row"><button class="btn btn-back" onclick="prevStep(5)">← Voltar</button><button class="btn btn-next" onclick="goToStep7()">Continuar →</button></div>
 </div>
 
-<!-- ════════ STEP 7: SAÚDE FEMININA ════════ -->
+<!-- ════ STEP 7: SAÚDE FEMININA ════ -->
 <div class="step" id="step-7">
   <div class="step-title">Saúde feminina</div>
   <div class="step-sub">Essas informações são muito importantes para a avaliação hormonal e nutricional.</div>
-
   <div class="card">
     <div class="field"><label>Seu ciclo menstrual é regular?</label>
       <div class="radio-list">
-        ${[["Sim, vem certinho todo mês","ciclo-regular"],["Irregular (atrasa, adianta ou pula meses)","ciclo-irregular"],["Não menstruo (menopausa, pós-histerectomia, etc.)","ciclo-nao"]].map(([l,v])=>`<label class="radio-item" onclick="selRadio(this,'s7-ciclo')"><input type="radio" name="s7-ciclo" value="${v}"><span>${l}</span></label>`).join('')}
+        <label class="radio-item" onclick="selRadio(this,'s7-ciclo')"><input type="radio" name="s7-ciclo" value="ciclo-regular"><span>Sim, vem certinho todo mês</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-ciclo')"><input type="radio" name="s7-ciclo" value="ciclo-irregular"><span>Irregular (atrasa, adianta ou pula meses)</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-ciclo')"><input type="radio" name="s7-ciclo" value="ciclo-nao"><span>Não menstruo (menopausa, pós-histerectomia, etc.)</span></label>
       </div></div>
     <hr class="divider">
     <div class="field"><label>Usa anticoncepcional ou outro hormônio?</label>
       <div class="radio-list">
-        ${[["Não","aco-nao"],["Pílula anticoncepcional oral","aco-pilula"],["DIU hormonal","aco-diu"],["Injeção","aco-injecao"],["Adesivo/implante","aco-implante"],["Reposição hormonal (menopausa)","aco-reposicao"]].map(([l,v])=>`<label class="radio-item" onclick="selRadio(this,'s7-aco')"><input type="radio" name="s7-aco" value="${v}"><span>${l}</span></label>`).join('')}
+        <label class="radio-item" onclick="selRadio(this,'s7-aco')"><input type="radio" name="s7-aco" value="aco-nao"><span>Não</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-aco')"><input type="radio" name="s7-aco" value="aco-pilula"><span>Pílula anticoncepcional oral</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-aco')"><input type="radio" name="s7-aco" value="aco-diu"><span>DIU hormonal</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-aco')"><input type="radio" name="s7-aco" value="aco-injecao"><span>Injeção</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-aco')"><input type="radio" name="s7-aco" value="aco-implante"><span>Adesivo/implante</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-aco')"><input type="radio" name="s7-aco" value="aco-reposicao"><span>Reposição hormonal (menopausa)</span></label>
       </div></div>
     <hr class="divider">
     <div class="field"><label>Está grávida ou amamentando?</label>
       <div class="radio-list">
-        ${[["Não","gest-nao"],["Estou grávida","gest-grav"],["Estou amamentando","gest-amam"],["Estou tentando engravidar","gest-tentando"]].map(([l,v])=>`<label class="radio-item" onclick="selRadio(this,'s7-gest')"><input type="radio" name="s7-gest" value="${v}"><span>${l}</span></label>`).join('')}
+        <label class="radio-item" onclick="selRadio(this,'s7-gest')"><input type="radio" name="s7-gest" value="gest-nao"><span>Não</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-gest')"><input type="radio" name="s7-gest" value="gest-grav"><span>Estou grávida</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-gest')"><input type="radio" name="s7-gest" value="gest-amam"><span>Estou amamentando</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-gest')"><input type="radio" name="s7-gest" value="gest-tentando"><span>Estou tentando engravidar</span></label>
       </div></div>
     <hr class="divider">
     <div class="field"><label>Tem TPM intensa?</label>
       <div class="radio-list">
-        ${[["Não","tpm-nao"],["Leve","tpm-leve"],["Moderada","tpm-mod"],["Severa (muito incômodo/dor)","tpm-severa"]].map(([l,v])=>`<label class="radio-item" onclick="selRadio(this,'s7-tpm')"><input type="radio" name="s7-tpm" value="${v}"><span>${l}</span></label>`).join('')}
+        <label class="radio-item" onclick="selRadio(this,'s7-tpm')"><input type="radio" name="s7-tpm" value="tpm-nao"><span>Não</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-tpm')"><input type="radio" name="s7-tpm" value="tpm-leve"><span>Leve</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-tpm')"><input type="radio" name="s7-tpm" value="tpm-mod"><span>Moderada</span></label>
+        <label class="radio-item" onclick="selRadio(this,'s7-tpm')"><input type="radio" name="s7-tpm" value="tpm-severa"><span>Severa (muito incômodo/dor)</span></label>
       </div></div>
-    <div class="chk-list" style="margin-top:8px">
-      ${[["Endometriose","fem-endo"],["SOP diagnosticada","fem-sop"],["Mioma","fem-mioma"],["Síndrome da menopausa","fem-menop"],["Infertilidade em investigação","fem-infert"]].map(([l,v])=>`<label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('')}
-    </div>
+    <hr class="divider">
+    <div class="field"><label>Tem algum desses diagnósticos ginecológicos?</label>
+      <div class="chk-list">
+        <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fem-endo"><span>Endometriose</span></label>
+        <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fem-sop"><span>SOP diagnosticada</span></label>
+        <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fem-mioma"><span>Mioma</span></label>
+        <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fem-menop"><span>Síndrome da menopausa</span></label>
+        <label class="chk-item" onclick="togChk(this)"><input type="checkbox" value="fem-infert"><span>Infertilidade em investigação</span></label>
+      </div></div>
   </div>
-
   <div class="btn-row"><button class="btn btn-back" onclick="prevStep(6)">← Voltar</button><button class="btn btn-next" onclick="nextStep(8)">Finalizar ✓</button></div>
 </div>
 
-<!-- ════════ STEP 8: RESULTADO ════════ -->
+<!-- ════ STEP 8: RESULTADO ════ -->
 <div class="step" id="step-8">
   <div class="result-icon">✅</div>
-  <div class="result-title">Anamnese concluída!</div>
-  <div class="result-sub">Suas respostas foram registradas. Copie o código abaixo e envie para o seu nutricionista pelo WhatsApp ou e-mail.</div>
-
+  <div class="result-title">Tudo pronto!</div>
+  <div class="result-sub">Sua ficha foi gerada. Toque no botão abaixo para enviar diretamente para o seu nutricionista pelo WhatsApp.</div>
   <div class="card">
-    <div class="card-title">Seu código de anamnese</div>
-    <div class="code-box" id="result-code">Gerando código...</div>
-    <div class="copied-msg" id="copied-msg"></div>
-    <div class="btn-row" style="flex-direction:column;gap:10px">
-      <button class="btn btn-copy" onclick="copyCode()">📋 Copiar código</button>
-      <button class="btn btn-wpp" id="wpp-btn" onclick="sendWhatsApp()">📲 Enviar pelo WhatsApp</button>
+    <button class="btn btn-wpp" style="font-size:17px;padding:18px" onclick="sendWhatsApp()">📲 Enviar para o nutricionista</button>
+    <div class="copied-msg" id="copied-msg" style="margin-top:10px"></div>
+    <div style="text-align:center;margin-top:16px">
+      <button onclick="toggleCode()" style="background:none;border:none;color:#888;font-size:13px;cursor:pointer;text-decoration:underline">Ver ou copiar o código manualmente</button>
+    </div>
+    <div id="code-area" style="display:none;margin-top:12px">
+      <div style="font-size:12px;color:#666;margin-bottom:6px">Copie e cole no WhatsApp ou e-mail:</div>
+      <div class="code-box" id="result-code" style="font-size:11px;max-height:80px">Gerando...</div>
+      <button class="btn btn-copy" style="margin-top:10px;font-size:14px" onclick="copyCode()">📋 Copiar código</button>
     </div>
   </div>
-
   <div class="card" style="background:#fffbf0;border:1px solid #f0d080">
     <div class="card-title" style="color:#b07800">⚠️ Importante</div>
-    <p style="font-size:14px;color:#666;line-height:1.6">Este código contém suas informações de saúde. Envie apenas para o seu nutricionista e não compartilhe com outras pessoas.</p>
+    <p style="font-size:14px;color:#666;line-height:1.6">Suas informações de saúde estão protegidas nesse código. Envie apenas para o seu nutricionista.</p>
   </div>
 </div>
 
 </div><!-- /container -->
 
 <script>
-// ── helpers ──────────────────────────────────────────────
+// LZString compression library (MIT)
+var LZString=function(){var f=String.fromCharCode,keyStrBase64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",baseReverseDic={};function getBaseValue(a,b){if(!baseReverseDic[a]){baseReverseDic[a]={};for(var i=0;i<a.length;i++)baseReverseDic[a][a.charAt(i)]=i}return baseReverseDic[a][b]}var o={compressToBase64:function(e){if(e==null)return"";var r=o._compress(e,6,function(a){return keyStrBase64.charAt(a)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(e){if(e==null)return"";if(e=="")return null;return o._decompress(e.length,32,function(i){return getBaseValue(keyStrBase64,e.charAt(i))})},_compress:function(u,b,gc){if(u==null)return"";var i,v,cd={},cdc={},c="",wc="",w="",ei=2,ds=3,nb=2,data=[],dv=0,dp=0,ii;for(ii=0;ii<u.length;ii+=1){c=u.charAt(ii);if(!Object.prototype.hasOwnProperty.call(cd,c)){cd[c]=ds++;cdc[c]=true}wc=w+c;if(Object.prototype.hasOwnProperty.call(cd,wc)){w=wc}else{if(Object.prototype.hasOwnProperty.call(cdc,w)){if(w.charCodeAt(0)<256){for(i=0;i<nb;i++){dv=(dv<<1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++}v=w.charCodeAt(0);for(i=0;i<8;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}else{v=1;for(i=0;i<nb;i++){dv=(dv<<1)|v;if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=0}v=w.charCodeAt(0);for(i=0;i<16;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}ei--;if(ei==0){ei=Math.pow(2,nb);nb++}delete cdc[w]}else{v=cd[w];for(i=0;i<nb;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}ei--;if(ei==0){ei=Math.pow(2,nb);nb++}cd[wc]=ds++;w=String(c)}}if(w!==""){if(Object.prototype.hasOwnProperty.call(cdc,w)){if(w.charCodeAt(0)<256){for(i=0;i<nb;i++){dv=(dv<<1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++}v=w.charCodeAt(0);for(i=0;i<8;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}else{v=1;for(i=0;i<nb;i++){dv=(dv<<1)|v;if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=0}v=w.charCodeAt(0);for(i=0;i<16;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}ei--;if(ei==0){ei=Math.pow(2,nb);nb++}delete cdc[w]}else{v=cd[w];for(i=0;i<nb;i++){dv=(dv<<1)|(v&1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++;v=v>>1}}ei--;if(ei==0){ei=Math.pow(2,nb);nb++}}for(i=0;i<nb;i++){dv=(dv<<1);if(dp==b-1){dp=0;data.push(gc(dv));dv=0}else dp++}while(true){dv=(dv<<1);if(dp==b-1){data.push(gc(dv));break}else dp++}return data.join("")},_decompress:function(l,rv,gnv){var d=[],n,ei=4,ds=4,nb=3,e="",r=[],i,w,bits,resb,mp,pw,c,data={val:gnv(0),position:rv,index:1};for(i=0;i<3;i+=1)d[i]=i;bits=0;mp=Math.pow(2,2);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}switch(n=bits){case 0:bits=0;mp=Math.pow(2,8);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}c=f(bits);break;case 1:bits=0;mp=Math.pow(2,16);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}c=f(bits);break;case 2:return""}w=c;d[3]=c;r.push(c);while(true){if(data.index>l)return"";bits=0;mp=Math.pow(2,nb);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}switch(c=bits){case 0:bits=0;mp=Math.pow(2,8);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}d[ds++]=f(bits);c=ds-1;ei--;break;case 1:bits=0;mp=Math.pow(2,16);pw=1;while(pw!=mp){resb=data.val&data.position;data.position>>=1;if(data.position==0){data.position=rv;data.val=gnv(data.index++)}bits|=(resb>0?1:0)*pw;pw<<=1}d[ds++]=f(bits);c=ds-1;ei--;break;case 2:return r.join("")}if(ei==0){ei=Math.pow(2,nb);nb++}if(d[c])e=d[c];else{if(c===ds)e=w+w.charAt(0);else return null}r.push(e);d[ds++]=w+e.charAt(0);ei--;if(ei==0){ei=Math.pow(2,nb);nb++}w=e}}};return o}();
+
 let currentStep = 1;
 const TOTAL = 7;
 
 function togChk(el){
+  el.classList.toggle('selected');
   const inp = el.querySelector('input[type=checkbox]');
-  inp.checked = !inp.checked;
-  el.classList.toggle('selected', inp.checked);
+  inp.checked = el.classList.contains('selected');
 }
+
 function selRadio(el, name){
-  document.querySelectorAll(`input[name="${name}"]`).forEach(r=>{
-    r.closest('.radio-item')?.classList.remove('selected');
+  document.querySelectorAll('input[name="'+name+'"]').forEach(function(r){
+    var item = r.closest('.radio-item');
+    if(item) item.classList.remove('selected');
   });
   el.classList.add('selected');
-  el.querySelector('input[type=radio]').checked=true;
+  var r = el.querySelector('input[type=radio]');
+  if(r) r.checked = true;
 }
+
 function selScale(btn, wrapId, val){
-  document.querySelectorAll(`#${wrapId} .scale-btn`).forEach(b=>b.classList.remove('sel'));
+  document.querySelectorAll('#'+wrapId+' .scale-btn').forEach(function(b){ b.classList.remove('sel'); });
   btn.classList.add('sel');
 }
-function gv(id){ const e=document.getElementById(id); return e?e.value.trim():'' }
-function gc(cls){ return Array.from(document.querySelectorAll(`.chk-item.selected input[type=checkbox]`)).filter(i=>i.value.startsWith(cls.split('-')[0])).map(i=>i.value) }
-function gcAll(){ return Array.from(document.querySelectorAll('.chk-item.selected input[type=checkbox]')).map(i=>i.value) }
-function gr(name){ const r=document.querySelector(`input[name="${name}"]:checked`); return r?r.value:'' }
-function gScale(id){ const b=document.querySelector(`#${id} .scale-btn.sel`); return b?b.dataset.val:'' }
 
-// CPF mask
+function gv(id){ var e=document.getElementById(id); return e?e.value.trim():''; }
+function gcAll(){ return Array.from(document.querySelectorAll('.chk-item.selected input[type=checkbox]')).map(function(i){ return i.value; }); }
+function gr(name){ var r=document.querySelector('input[name="'+name+'"]:checked'); return r?r.value:''; }
+function gScale(id){ var b=document.querySelector('#'+id+' .scale-btn.sel'); return b?b.dataset.val:''; }
+
+// Masks
 document.getElementById('s1-cpf').addEventListener('input',function(e){
-  let v=e.target.value.replace(/\D/g,'');
-  if(v.length>11)v=v.slice(0,11);
+  var v=e.target.value.replace(/\D/g,'');
+  if(v.length>11) v=v.slice(0,11);
   v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
   e.target.value=v;
 });
 document.getElementById('s1-tel').addEventListener('input',function(e){
-  let v=e.target.value.replace(/\D/g,'');
-  if(v.length>11)v=v.slice(0,11);
+  var v=e.target.value.replace(/\D/g,'');
+  if(v.length>11) v=v.slice(0,11);
   v=v.length>10?v.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3'):v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
   e.target.value=v;
 });
 document.getElementById('s1-cep').addEventListener('input',function(e){
-  let v=e.target.value.replace(/\D/g,'');
-  if(v.length>8)v=v.slice(0,8);
+  var v=e.target.value.replace(/\D/g,'');
+  if(v.length>8) v=v.slice(0,8);
   v=v.replace(/(\d{5})(\d{1,3})/,'$1-$2');
   e.target.value=v;
 });
 
-// Progress
 function updateProgress(){
-  const pct = Math.round(((currentStep-1)/(TOTAL))*100);
+  var pct=Math.round(((currentStep-1)/TOTAL)*100);
   document.getElementById('pbar').style.width=pct+'%';
-  document.getElementById('step-label').textContent=`Etapa ${currentStep} de ${TOTAL}`;
+  document.getElementById('step-label').textContent='Etapa '+currentStep+' de '+TOTAL;
   document.getElementById('step-pct').textContent=pct+'%';
 }
 
-// Navigation
 function prevStep(n){
   document.getElementById('step-'+currentStep).classList.remove('active');
   currentStep=n;
@@ -527,6 +591,7 @@ function prevStep(n){
   updateProgress();
   window.scrollTo({top:0,behavior:'smooth'});
 }
+
 function nextStep(n){
   if(!validateStep(currentStep)) return;
   document.getElementById('step-'+currentStep).classList.remove('active');
@@ -536,18 +601,18 @@ function nextStep(n){
   updateProgress();
   window.scrollTo({top:0,behavior:'smooth'});
 }
+
 function goToStep7(){
-  const sex = gv('s1-sex');
+  var sex=gv('s1-sex');
   if(sex==='F'){ nextStep(7); } else { nextStep(8); }
 }
 
-// Validation
 function validateStep(n){
   if(n===1){
     if(!gv('s1-nome')){ alert('Por favor, informe seu nome completo.'); return false; }
     if(!gv('s1-dob')){ alert('Por favor, informe sua data de nascimento.'); return false; }
     if(!gv('s1-sex')){ alert('Por favor, selecione seu sexo biológico.'); return false; }
-    const cpf = gv('s1-cpf').replace(/\D/g,'');
+    var cpf=gv('s1-cpf').replace(/\D/g,'');
     if(cpf.length!==11){ alert('Por favor, informe um CPF válido (11 dígitos).'); return false; }
     if(!gv('s1-tel')){ alert('Por favor, informe seu WhatsApp.'); return false; }
   }
@@ -558,99 +623,113 @@ function validateStep(n){
 }
 
 // Medications
-let medCount=0;
+var medCount=0;
 function addMed(){
   medCount++;
-  const id='med-'+medCount;
-  const div=document.createElement('div');
+  var id='med-'+medCount;
+  var div=document.createElement('div');
   div.className='med-row'; div.id=id;
-  div.innerHTML=`
-    <button class="med-del" onclick="document.getElementById('${id}').remove()">✕</button>
-    <div class="field"><label>Nome do produto</label>
-      <input type="text" id="${id}-nome" placeholder="Ex: Metformina, Whey Protein, Ômega 3..."></div>
-    <div class="med-row-grid">
-      <div class="field"><label>Dose / quantidade</label><input type="text" id="${id}-dose" placeholder="Ex: 500mg, 1 comp."></div>
-      <div class="field"><label>Frequência</label><input type="text" id="${id}-freq" placeholder="Ex: 2x ao dia"></div>
-    </div>
-    <div class="field"><label>Tipo</label>
-      <select id="${id}-tipo"><option value="med">Medicamento com receita</option><option value="sem">Medicamento sem receita</option><option value="supl">Suplemento/vitamina</option><option value="fito">Fitoterápico/chá medicinal</option></select></div>`;
+  div.innerHTML='<button class="med-del" onclick="document.getElementById(\''+id+'\').remove()">✕ Remover</button>'
+    +'<div class="field"><label>Nome do produto</label>'
+    +'<input type="text" id="'+id+'-nome" placeholder="Ex: Metformina, Whey Protein, Ômega 3..."></div>'
+    +'<div class="med-row-grid">'
+    +'<div class="field"><label>Dose</label><input type="text" id="'+id+'-dose" placeholder="Ex: 500mg"></div>'
+    +'<div class="field"><label>Frequência</label><input type="text" id="'+id+'-freq" placeholder="Ex: 2x ao dia"></div>'
+    +'</div>'
+    +'<div class="field"><label>Tipo</label>'
+    +'<select id="'+id+'-tipo"><option value="med">Medicamento com receita</option><option value="sem">Medicamento sem receita</option><option value="supl">Suplemento/vitamina</option><option value="fito">Fitoterápico/chá medicinal</option></select></div>';
   document.getElementById('med-rows').appendChild(div);
 }
 
-// ── Data collection ──────────────────────────────────────
 function collectData(){
-  const meds=[];
-  document.querySelectorAll('.med-row').forEach(row=>{
-    const id=row.id;
-    const nome=document.getElementById(id+'-nome')?.value.trim();
-    if(nome) meds.push({n:nome,d:document.getElementById(id+'-dose')?.value||'',f:document.getElementById(id+'-freq')?.value||'',t:document.getElementById(id+'-tipo')?.value||''});
+  var meds=[];
+  document.querySelectorAll('.med-row').forEach(function(row){
+    var id=row.id;
+    var nome=document.getElementById(id+'-nome')&&document.getElementById(id+'-nome').value.trim();
+    if(nome) meds.push({n:nome,d:document.getElementById(id+'-dose')?document.getElementById(id+'-dose').value:'',f:document.getElementById(id+'-freq')?document.getElementById(id+'-freq').value:'',t:document.getElementById(id+'-tipo')?document.getElementById(id+'-tipo').value:''});
   });
-  const allChk = gcAll();
+  var allChk=gcAll();
   return {
     v:2,
-    // pessoal
-    nm: gv('s1-nome'), dob: gv('s1-dob'), sex: gv('s1-sex'),
-    cpf: gv('s1-cpf'), rg: gv('s1-rg'),
-    tel: gv('s1-tel'), email: gv('s1-email'),
-    end: {r:gv('s1-rua'),n:gv('s1-num'),c:gv('s1-comp'),b:gv('s1-bairro'),ci:gv('s1-cidade'),uf:gv('s1-uf'),cep:gv('s1-cep')},
-    ref: gv('s1-ref'),
-    // motivo
-    mot: gv('s2-motivo'), tempo: gv('s2-tempo'), nutri_ant: gr('s2-nutri'),
-    obj: allChk.filter(v=>v.startsWith('obj-')),
-    // saúde
-    cond: allChk.filter(v=>v.startsWith('cond-')),
-    fam: allChk.filter(v=>v.startsWith('fam-')),
-    cir: allChk.filter(v=>v.startsWith('cir-')),
-    // medicamentos
-    meds, alergia: gv('s4-alergia'), supl: gr('s4-supl'),
-    // sintomas
-    sint: allChk.filter(v=>v.startsWith('sint-')),
-    // vida
-    sono: gr('s6-sono'), af: gr('s6-af'), fumo: gr('s6-fumo'),
-    alc: gr('s6-alc'), agua: gr('s6-agua'), stress: gScale('stress-scale'),
-    dieta: allChk.filter(v=>v.startsWith('dieta-')),
-    aversao: gv('s6-aversao'), obs: gv('s6-obs'),
-    // feminino
-    ciclo: gr('s7-ciclo'), aco: gr('s7-aco'), gest: gr('s7-gest'), tpm: gr('s7-tpm'),
-    fem: allChk.filter(v=>v.startsWith('fem-')),
-    ts: new Date().toISOString()
+    nm:gv('s1-nome'),dob:gv('s1-dob'),sex:gv('s1-sex'),
+    cpf:gv('s1-cpf'),rg:gv('s1-rg'),
+    tel:gv('s1-tel'),email:gv('s1-email'),
+    end:{r:gv('s1-rua'),n:gv('s1-num'),c:gv('s1-comp'),b:gv('s1-bairro'),ci:gv('s1-cidade'),uf:gv('s1-uf'),cep:gv('s1-cep')},
+    ref:gv('s1-ref'),
+    mot:gv('s2-motivo'),tempo:gv('s2-tempo'),nutri_ant:gr('s2-nutri'),
+    obj:allChk.filter(function(v){ return v.indexOf('obj-')===0; }),
+    cond:allChk.filter(function(v){ return v.indexOf('cond-')===0; }),
+    fam:allChk.filter(function(v){ return v.indexOf('fam-')===0; }),
+    cir:allChk.filter(function(v){ return v.indexOf('cir-')===0; }),
+    meds:meds,alergia:gv('s4-alergia'),supl:gr('s4-supl'),
+    sint:allChk.filter(function(v){ return v.indexOf('sint-')===0; }),
+    sono:gr('s6-sono'),af:gr('s6-af'),fumo:gr('s6-fumo'),
+    alc:gr('s6-alc'),agua:gr('s6-agua'),stress:gScale('stress-scale'),
+    dieta:allChk.filter(function(v){ return v.indexOf('dieta-')===0; }),
+    aversao:gv('s6-aversao'),obs:gv('s6-obs'),
+    ciclo:gr('s7-ciclo'),aco:gr('s7-aco'),gest:gr('s7-gest'),tpm:gr('s7-tpm'),
+    fem:allChk.filter(function(v){ return v.indexOf('fem-')===0; }),
+    ts:new Date().toISOString()
   };
 }
 
-let generatedCode='';
+var generatedCode='';
 function generateCode(){
-  const data = collectData();
-  const json = JSON.stringify(data);
-  const b64 = btoa(unescape(encodeURIComponent(json)));
-  generatedCode = 'NFC:'+b64;
-  document.getElementById('result-code').textContent = generatedCode;
+  var data=collectData();
+  // Remove empty/null values to reduce size
+  var clean={};
+  for(var k in data){
+    var v=data[k];
+    if(v===null||v===undefined||v==='') continue;
+    if(Array.isArray(v)&&v.length===0) continue;
+    if(typeof v==='object'&&!Array.isArray(v)){
+      var sub={};
+      for(var sk in v){ if(v[sk]&&v[sk]!=='') sub[sk]=v[sk]; }
+      if(Object.keys(sub).length>0) clean[k]=sub;
+    } else {
+      clean[k]=v;
+    }
+  }
+  var json=JSON.stringify(clean);
+  var compressed=LZString.compressToBase64(json);
+  generatedCode='NFC2:'+compressed;
+  document.getElementById('result-code').textContent=generatedCode;
+}
+
+function toggleCode(){
+  var area=document.getElementById('code-area');
+  area.style.display=area.style.display==='none'?'block':'none';
 }
 
 function copyCode(){
   if(!generatedCode) return;
-  navigator.clipboard.writeText(generatedCode).then(()=>{
-    document.getElementById('copied-msg').textContent='✓ Copiado! Agora cole no WhatsApp para o seu nutricionista.';
-    setTimeout(()=>document.getElementById('copied-msg').textContent='',4000);
-  }).catch(()=>{
-    const ta=document.createElement('textarea');
+  var done=function(){
+    document.getElementById('copied-msg').textContent='✓ Código copiado! Cole no WhatsApp do seu nutricionista.';
+    setTimeout(function(){ document.getElementById('copied-msg').textContent=''; },4000);
+  };
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(generatedCode).then(done).catch(function(){
+      var ta=document.createElement('textarea');
+      ta.value=generatedCode; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); done();
+    });
+  } else {
+    var ta=document.createElement('textarea');
     ta.value=generatedCode; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta);
-    document.getElementById('copied-msg').textContent='✓ Copiado!';
-    setTimeout(()=>document.getElementById('copied-msg').textContent='',3000);
-  });
+    document.execCommand('copy'); document.body.removeChild(ta); done();
+  }
 }
 
 function sendWhatsApp(){
-  // Gets nutritionist's WhatsApp from URL param ?wpp=55XXXXXXXXXX
-  const params = new URLSearchParams(window.location.search);
-  const wpp = params.get('wpp')||'';
-  const nome = gv('s1-nome').split(' ')[0]||'Paciente';
-  const msg = encodeURIComponent(`Olá! Sou ${nome} e acabei de preencher minha anamnese nutricional. Segue meu código:\n\n${generatedCode}`);
-  const url = wpp ? `https://wa.me/${wpp}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  if(!generatedCode){ generateCode(); }
+  var params=new URLSearchParams(window.location.search);
+  var wpp=params.get('wpp')||'';
+  var nome=gv('s1-nome').split(' ')[0]||'Paciente';
+  var msg=encodeURIComponent('Olá! Sou '+nome+' e acabei de preencher minha anamnese nutricional. Segue meu código:\n\n'+generatedCode);
+  var url=wpp?'https://wa.me/'+wpp+'?text='+msg:'https://wa.me/?text='+msg;
   window.open(url,'_blank');
 }
 
-// Initialize
 updateProgress();
 </script>
 </body>
